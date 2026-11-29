@@ -11,8 +11,8 @@ window.COLLECTION_DATA["topic-df282732"] = {
   },
   "keyword": "SpringAI",
   "tags": [
-    "AI",
     "程序员",
+    "AI",
     "编程",
     "Java后端开发",
     "大模型开发",
@@ -32,7 +32,7 @@ window.COLLECTION_DATA["topic-df282732"] = {
       "bv": "BV1qByfz4Ens",
       "url": "https://www.bilibili.com/video/BV1qByfz4Ens/",
       "cover": "https://i2.hdslb.com/bfs/archive/7f4ef0ca45c592134ca812cbbeb587835e60b5a9.jpg",
-      "views": "2493",
+      "views": "2961",
       "date": "2026.11.24",
       "ts": 1795511252,
       "author": "徐庶AI实战",
@@ -46,7 +46,7 @@ window.COLLECTION_DATA["topic-df282732"] = {
       "bv": "BV1Hnsb6UEJZ",
       "url": "https://www.bilibili.com/video/BV1Hnsb6UEJZ/",
       "cover": "https://i1.hdslb.com/bfs/archive/e5a25dbedaa53a215c24c80a3a0ab74bb9b8cd20.jpg",
-      "views": "4108",
+      "views": "4124",
       "date": "2026.11.19",
       "ts": 1795076284,
       "author": "徐庶AI实战",
@@ -60,7 +60,7 @@ window.COLLECTION_DATA["topic-df282732"] = {
       "bv": "BV12Cnu64EnF",
       "url": "https://www.bilibili.com/video/BV12Cnu64EnF/",
       "cover": "https://i0.hdslb.com/bfs/archive/06adefd63854485a45a64b0d6af144270e0cee7c.jpg",
-      "views": "2945",
+      "views": "2947",
       "date": "2026.10.18",
       "ts": 1792309405,
       "author": "徐庶AI实战",
@@ -85,7 +85,7 @@ window.COLLECTION_DATA["topic-df282732"] = {
   "platforms": [
     "bilibili"
   ],
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "latest": "2026.11.24",
   "created": "2026-11-26",
   "enabled": true

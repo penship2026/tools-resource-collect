@@ -850,3 +850,12 @@ Chrome 无头截图三页面全部正常:首页卡片标签独立行两行截断
 - 数据校验:无发布日期曾被写成 `—`，`--verify` 会判日期格式异常，导致 CI / Pages 发布失败。无日期改为空字符串，展示层继续显示占位；`--normalize` 同时清理存量 `—`。
 - 采集反馈:采集成功后状态栏提示“首页数据已更新，刷新首页即可查看”。
 - 验收:新开首页可见「小学阅读书单」；`generate.py --verify` 0 问题；采集/页面/工作台/生成器/平台共 111 例通过；`docs/start-all.command --check` 三服务就绪；提交 `8e8e279`。
+
+## 四十二、设置页保存同步板块注册表并新增 --rebuild(2026-11-30)
+
+- 问题:设置页保存报「保存后校验失败: 板块注册表: sections.js 与 sections.yml/索引不一致(请重新生成)」。原因是 `settings_store.save_section / save_topic / save_settings` 只原子写 yml 就立刻跑 `verify_data()`,而 `sections.js` 只在 `write_index()`(采集/开关/重建)时才刷新;校验又是拿新 yml 与旧 js 逐字段比对,所以任何改到板块标题/描述/排序/启用/新增的保存都必失败,且 yml 已落盘形成半写。
+- 修复:新增 `generate.sync_sections_registry()`(带写锁,按 sections.yml + 索引计数重写 sections.js);三个保存函数写完 yml 后先同步注册表再校验。`save_topic` 也调用,顺带自愈历史漂移。
+- 新增 CLI `--rebuild`:以采集单元文件为事实源重建索引与 sections.js,重建后自动 `verify`,替代原报错里无从执行的「请重新生成」。
+- 数据修复:执行一次注册表同步,补齐缺失的 `ai-video`、把 `humanities` 的 enabled 与 yml 对齐;`--rebuild` 复跑后 23 个单元、9 个板块自检通过。
+- 测试:新增 `SettingsSaveSyncTest` 4 例(临时数据目录,先写对齐的 sections.js,再新增板块/切启用/制造漂移后用 save_topic 自愈),锁住「保存后 verify 必须通过且 js 已更新」。同时把 3 处写死「7 个板块」的旧断言改为按当前配置计数,`test_sections_reserved_ranges` 不再断言自定义板块的启停状态。
+- 验收:183 例中仅 1 失败 1 报错(本机模型 Key / 工作台冒烟依赖真实模型,与本次无关);`--verify` 与 `--rebuild` 均输出「自检通过」。

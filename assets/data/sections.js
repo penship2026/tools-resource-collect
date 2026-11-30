@@ -2,28 +2,12 @@
 // 页面用 window.SECTIONS 读取;修改板块请改 sections.yml,不要手改本文件
 window.SECTIONS = [
   {
-    "id": "infant-care",
-    "title": "婴幼儿养护",
-    "description": "0–3 岁喂养、睡眠、发育、健康护理与居家安全",
-    "order": 1,
-    "enabled": true,
-    "count": 0
-  },
-  {
-    "id": "preschool",
-    "title": "学前教育",
-    "description": "3–6 岁入园适应、幼小衔接、早期阅读与游戏化学习",
-    "order": 2,
-    "enabled": true,
-    "count": 0
-  },
-  {
     "id": "k12",
     "title": "中小学教育",
     "description": "6–18 岁学科、启蒙与学习方法",
     "order": 3,
     "enabled": true,
-    "count": 24
+    "count": 25
   },
   {
     "id": "ai",
@@ -63,7 +47,7 @@ window.SECTIONS = [
     "description": "",
     "order": 9,
     "enabled": true,
-    "count": 1
+    "count": 3
   },
   {
     "id": "ai-video",
@@ -72,5 +56,21 @@ window.SECTIONS = [
     "order": 10,
     "enabled": true,
     "count": 3
+  },
+  {
+    "id": "infant-care",
+    "title": "婴幼儿养护",
+    "description": "0–3 岁喂养、睡眠、发育、健康护理与居家安全",
+    "order": 11,
+    "enabled": false,
+    "count": 0
+  },
+  {
+    "id": "preschool",
+    "title": "学前教育",
+    "description": "3–6 岁入园适应、幼小衔接、早期阅读与游戏化学习",
+    "order": 12,
+    "enabled": false,
+    "count": 0
   }
 ];

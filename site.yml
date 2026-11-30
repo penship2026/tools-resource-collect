@@ -18,6 +18,9 @@ display:
   max_themes: 6
 
 editorial:
+  bv1zrwt6ke1x:
+    pin: true
+    pin_at: "2026-11-30 08:53"
   daily-website:
     pin: true
     pin_at: "2026-11-27 19:05"

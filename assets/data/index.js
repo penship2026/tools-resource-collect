@@ -7,6 +7,138 @@ window.SITE = {
 };
 window.COLLECTION_INDEX = [
   {
+    "id": "bv1zrwt6ke1x",
+    "type": "single",
+    "title": "每天一篇小古文",
+    "slogan": "单条视频精选 · 点击进入详情页",
+    "source": {
+      "platform": "bilibili",
+      "name": "小中高动画站",
+      "url": "https://space.bilibili.com/3546638261947201/video"
+    },
+    "keyword": "BV1zRWt6kE1X",
+    "tags": [
+      "传统文化",
+      "文言文",
+      "小学文言文",
+      "小学生小古文",
+      "小学语文素养",
+      "小学小古文",
+      "每日小古文每天5分钟",
+      "每天一篇小古文",
+      "小学语文",
+      "小古文"
+    ],
+    "count": 1,
+    "section": "k12",
+    "updated": "2026-11-30",
+    "latest": "2026.11.09",
+    "created": "2026-11-30",
+    "enabled": true,
+    "cover": "http://i1.hdslb.com/bfs/archive/52ff83584090be0fecdf55e428f278b0fcabb453.jpg",
+    "section_title": "中小学教育",
+    "section_enabled": true,
+    "last_at": "2026-11-30 08:53",
+    "last_mode": "url",
+    "last_mode_label": "按链接采集"
+  },
+  {
+    "id": "topic-3768a8e2",
+    "type": "series",
+    "title": "86版本《西游记（1部+2部）总集》 英文版",
+    "slogan": "共收录 6 集 · 点击分集在当前页播放",
+    "source": {
+      "platform": "bilibili",
+      "name": "TED演讲英语",
+      "url": "https://space.bilibili.com/351998901/video"
+    },
+    "keyword": "BV1kQ4y1a7r1",
+    "tags": [
+      "西游记",
+      "经典",
+      "英语学习",
+      "英语单词"
+    ],
+    "count": 6,
+    "section": "movie-calsses",
+    "updated": "2026-11-30",
+    "latest": "2023.07.23",
+    "created": "2026-11-28",
+    "enabled": true,
+    "cover": "https://i0.hdslb.com/bfs/archive/4e0762a9f6cf8c2820540e3c4481a237b05971dd.jpg",
+    "section_title": "经典电影",
+    "section_enabled": true,
+    "last_at": "2026-11-30 08:44",
+    "last_mode": "url",
+    "last_mode_label": "按链接采集"
+  },
+  {
+    "id": "bv1qu4y1h74t",
+    "type": "series",
+    "title": "西游记动画版 52集全",
+    "slogan": "共收录 2 集 · 点击分集在当前页播放",
+    "source": {
+      "platform": "bilibili",
+      "name": "前尘UP",
+      "url": "https://space.bilibili.com/6495082/video"
+    },
+    "keyword": "BV1pg411d7Ln",
+    "tags": [
+      "童年",
+      "孙悟空",
+      "动漫",
+      "动画",
+      "怀旧",
+      "4K",
+      "西游记",
+      "上海美术电影制片厂",
+      "综漫",
+      "番剧"
+    ],
+    "count": 2,
+    "section": "movie-calsses",
+    "updated": "2026-11-30",
+    "latest": "2022.06.04",
+    "created": "2026-11-30",
+    "enabled": true,
+    "cover": "http://i2.hdslb.com/bfs/archive/2d325fb90f3b0d64cfc8c2f753748a0b3b1fa39a.jpg",
+    "section_title": "经典电影",
+    "section_enabled": true,
+    "last_at": "2026-11-30 08:42",
+    "last_mode": "url",
+    "last_mode_label": "按链接采集"
+  },
+  {
+    "id": "bv165zwbveq2",
+    "type": "series",
+    "title": "足球小将",
+    "slogan": "共收录 16 集 · 点击分集在当前页播放",
+    "source": {
+      "platform": "bilibili",
+      "name": "兔大瞎",
+      "url": "https://space.bilibili.com/95999254/video"
+    },
+    "keyword": "BV165ZWBVEq2",
+    "tags": [
+      "经典",
+      "童年回忆",
+      "童年经典",
+      "足球小将"
+    ],
+    "count": 16,
+    "section": "movie-calsses",
+    "updated": "2026-11-30",
+    "latest": "2026.04.20",
+    "created": "2026-11-30",
+    "enabled": true,
+    "cover": "http://i0.hdslb.com/bfs/archive/31e13070a6734e621d96fc69efa1dd79ca144374.jpg",
+    "section_title": "经典电影",
+    "section_enabled": true,
+    "last_at": "2026-11-30 08:38",
+    "last_mode": "url",
+    "last_mode_label": "按链接采集"
+  },
+  {
     "id": "bv17tevzdeyu",
     "type": "single",
     "title": "常听见的虫鸣声",
@@ -713,42 +845,6 @@ window.COLLECTION_INDEX = [
     "last_at": "2026-11-28 22:00",
     "last_mode": "batch",
     "last_mode_label": "批量链接采集"
-  },
-  {
-    "id": "topic-3768a8e2",
-    "type": "series",
-    "title": "西游记",
-    "slogan": "共收录 5 期,点击分集在当前页播放",
-    "source": {
-      "platform": "bilibili",
-      "name": "华夏丹心-classics",
-      "url": "https://space.bilibili.com/87472393/video"
-    },
-    "keyword": "86版西游记",
-    "tags": [
-      "立体声",
-      "六小龄童",
-      "许镜清",
-      "86版西游记",
-      "片头曲",
-      "云宫迅音",
-      "西游记片头曲"
-    ],
-    "count": 5,
-    "section": "movie-calsses",
-    "platforms": [
-      "bilibili"
-    ],
-    "updated": "2026-11-28",
-    "latest": "2023.07.23",
-    "created": "2026-11-28",
-    "enabled": true,
-    "cover": "https://i0.hdslb.com/bfs/archive/4e0762a9f6cf8c2820540e3c4481a237b05971dd.jpg",
-    "section_title": "经典电影",
-    "section_enabled": true,
-    "last_at": "2026-11-28 19:19",
-    "last_mode": "keyword",
-    "last_mode_label": "按单元主题采集"
   },
   {
     "id": "topic-e61510d1",

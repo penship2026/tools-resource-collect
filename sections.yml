@@ -3,22 +3,6 @@ version: 1
 # 内容板块注册表（公开配置，由采集设置页维护）
 
 sections:
-  - id: infant-care
-    title: "婴幼儿养护"
-    age_min_months: 0
-    age_max_months: 36
-    order: 1
-    enabled: true
-    description: "0–3 岁喂养、睡眠、发育、健康护理与居家安全"
-
-  - id: preschool
-    title: "学前教育"
-    age_min_months: 36
-    age_max_months: 72
-    order: 2
-    enabled: true
-    description: "3–6 岁入园适应、幼小衔接、早期阅读与游戏化学习"
-
   - id: k12
     title: "中小学教育"
     age_min_months: 72
@@ -74,3 +58,19 @@ sections:
     order: 10
     enabled: true
     description: ""
+
+  - id: infant-care
+    title: "婴幼儿养护"
+    age_min_months: 0
+    age_max_months: 36
+    order: 11
+    enabled: false
+    description: "0–3 岁喂养、睡眠、发育、健康护理与居家安全"
+
+  - id: preschool
+    title: "学前教育"
+    age_min_months: 36
+    age_max_months: 72
+    order: 12
+    enabled: false
+    description: "3–6 岁入园适应、幼小衔接、早期阅读与游戏化学习"

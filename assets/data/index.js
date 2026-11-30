@@ -3,9 +3,506 @@
 window.SITE = {
   name: "集页",
   description: "一集一页,把值得收藏的内容收成清单",
-  updated: "2026-11-28",
+  updated: "2026-11-30",
 };
 window.COLLECTION_INDEX = [
+  {
+    "id": "bv17tevzdeyu",
+    "type": "single",
+    "title": "常听见的虫鸣声",
+    "slogan": "单条视频精选 · 点击进入详情页",
+    "source": {
+      "platform": "bilibili",
+      "name": "大漠科普",
+      "url": "https://space.bilibili.com/3461562083838396/video"
+    },
+    "keyword": "BV17tEvzdEYu",
+    "tags": [
+      "自然",
+      "生物",
+      "昆虫",
+      "科普",
+      "回忆",
+      "内容启发搜索",
+      "田间虫鸣叫声",
+      "声音",
+      "记录"
+    ],
+    "count": 1,
+    "section": "k12",
+    "updated": "2026-11-30",
+    "latest": "2025.05.14",
+    "created": "2026-11-30",
+    "enabled": true,
+    "cover": "http://i0.hdslb.com/bfs/archive/ce6855c3f18906f082b85f57ed1e13a45bec4f3d.jpg",
+    "section_title": "中小学教育",
+    "section_enabled": true,
+    "last_at": "2026-11-30 08:31",
+    "last_mode": "url",
+    "last_mode_label": "按链接采集"
+  },
+  {
+    "id": "bv1ty4y1a7dp",
+    "type": "single",
+    "title": "昆虫的盛宴【8集纪录片】",
+    "slogan": "单条视频精选 · 点击进入详情页",
+    "source": {
+      "platform": "bilibili",
+      "name": "种花乐未央",
+      "url": "https://space.bilibili.com/1422129/video"
+    },
+    "keyword": "BV1TY4y1a7DP",
+    "tags": [
+      "科普",
+      "CCTV",
+      "生态",
+      "昆虫",
+      "动物",
+      "生物",
+      "生命",
+      "自然",
+      "微观"
+    ],
+    "count": 1,
+    "section": "k12",
+    "updated": "2026-11-30",
+    "latest": "2022.04.18",
+    "created": "2026-11-30",
+    "enabled": true,
+    "cover": "http://i0.hdslb.com/bfs/archive/ae96c4a79f7e985fc3430ea733b93877ba6781bc.jpg",
+    "section_title": "中小学教育",
+    "section_enabled": true,
+    "last_at": "2026-11-30 08:30",
+    "last_mode": "url",
+    "last_mode_label": "按链接采集"
+  },
+  {
+    "id": "bv1vbs46vemp",
+    "type": "single",
+    "title": "小学英语自然拼读课",
+    "slogan": "单条视频精选 · 点击进入详情页",
+    "source": {
+      "platform": "bilibili",
+      "name": "清北学习成长营地",
+      "url": "https://space.bilibili.com/3707004908472542/video"
+    },
+    "keyword": "BV1vbs46vEmp",
+    "tags": [
+      "英语",
+      "自然",
+      "启蒙",
+      "字母",
+      "发音",
+      "英语发音",
+      "少儿英语",
+      "小学英语",
+      "英语启蒙",
+      "自然拼读"
+    ],
+    "count": 1,
+    "section": "k12",
+    "updated": "2026-11-30",
+    "latest": "2026.11.19",
+    "created": "2026-11-30",
+    "enabled": true,
+    "cover": "http://i1.hdslb.com/bfs/archive/9e026223ac0fec9daafda8b18a74ad4a8475eb85.jpg",
+    "section_title": "中小学教育",
+    "section_enabled": true,
+    "last_at": "2026-11-30 08:29",
+    "last_mode": "url",
+    "last_mode_label": "按链接采集"
+  },
+  {
+    "id": "bv11h4y1a77u",
+    "type": "series",
+    "title": "科创筑梦",
+    "slogan": "共收录 35 集 · 点击分集在当前页播放",
+    "source": {
+      "platform": "bilibili",
+      "name": "科创筑梦",
+      "url": "https://space.bilibili.com/434310740/video"
+    },
+    "keyword": "BV11h4y1A77u",
+    "tags": [
+      "物理",
+      "科普",
+      "声音"
+    ],
+    "count": 35,
+    "section": "k12",
+    "updated": "2026-11-30",
+    "latest": "2023.09.19",
+    "created": "2026-11-30",
+    "enabled": true,
+    "cover": "http://i0.hdslb.com/bfs/archive/e0f5570364d076de7d3a549dc2a997c5ab6378cb.jpg",
+    "section_title": "中小学教育",
+    "section_enabled": true,
+    "last_at": "2026-11-30 08:28",
+    "last_mode": "url",
+    "last_mode_label": "按链接采集"
+  },
+  {
+    "id": "bv1yy411a7j4",
+    "type": "single",
+    "title": "百科常识磨耳朵",
+    "slogan": "单条视频精选 · 点击进入详情页",
+    "source": {
+      "platform": "bilibili",
+      "name": "晓看落日",
+      "url": "https://space.bilibili.com/34153652/video"
+    },
+    "keyword": "BV1yY411A7j4",
+    "tags": [
+      "百科",
+      "学习",
+      "陪孩子一起听",
+      "记录"
+    ],
+    "count": 1,
+    "section": "k12",
+    "updated": "2026-11-30",
+    "latest": "2022.05.06",
+    "created": "2026-11-30",
+    "enabled": true,
+    "cover": "http://i1.hdslb.com/bfs/archive/324f36dbd9daf7ab946e0bd479a4a87b58478bab.jpg",
+    "section_title": "中小学教育",
+    "section_enabled": true,
+    "last_at": "2026-11-30 08:28",
+    "last_mode": "url",
+    "last_mode_label": "按链接采集"
+  },
+  {
+    "id": "bv1jerfbvezh",
+    "type": "series",
+    "title": "《顶尖科学》",
+    "slogan": "共收录 156 集 · 点击分集在当前页播放",
+    "source": {
+      "platform": "bilibili",
+      "name": "爱学习的小刚子",
+      "url": "https://space.bilibili.com/87610561/video"
+    },
+    "keyword": "BV1JErFBvEZH",
+    "tags": [
+      "自然",
+      "科普",
+      "科学",
+      "央视",
+      "纪录片",
+      "顶尖科学"
+    ],
+    "count": 156,
+    "section": "k12",
+    "updated": "2026-11-30",
+    "latest": "2026.11.24",
+    "created": "2026-11-30",
+    "enabled": true,
+    "cover": "http://i2.hdslb.com/bfs/archive/193f300d6e2ce9d4fab20045a0b2543638dc3690.jpg",
+    "section_title": "中小学教育",
+    "section_enabled": true,
+    "last_at": "2026-11-30 08:24",
+    "last_mode": "url",
+    "last_mode_label": "按链接采集"
+  },
+  {
+    "id": "bv1a6kfb5e54",
+    "type": "single",
+    "title": "小学数学速算与巧算",
+    "slogan": "单条视频精选 · 点击进入详情页",
+    "source": {
+      "platform": "bilibili",
+      "name": "全科动画提分课堂",
+      "url": "https://space.bilibili.com/3546637697812627/video"
+    },
+    "keyword": "BV1A6kFB5E54",
+    "tags": [
+      "学习",
+      "数学",
+      "数学思维训练",
+      "小学数学速算与巧算",
+      "小学",
+      "小学数学",
+      "奥数",
+      "数学思维",
+      "学习心得"
+    ],
+    "count": 1,
+    "section": "k12",
+    "updated": "2026-11-30",
+    "latest": "2026.01.15",
+    "created": "2026-11-30",
+    "enabled": true,
+    "cover": "http://i1.hdslb.com/bfs/archive/0bfd0226a29059dd05f0afb3b3b2e5c691d245c6.jpg",
+    "section_title": "中小学教育",
+    "section_enabled": true,
+    "last_at": "2026-11-30 08:23",
+    "last_mode": "url",
+    "last_mode_label": "按链接采集"
+  },
+  {
+    "id": "bv1ex1ezuenp",
+    "type": "series",
+    "title": "少儿百科大全",
+    "slogan": "共收录 192 集 · 点击分集在当前页播放",
+    "source": {
+      "platform": "bilibili",
+      "name": "萌娃少儿百科",
+      "url": "https://space.bilibili.com/645150186/video"
+    },
+    "keyword": "BV1EX1EzUEnp",
+    "tags": [
+      "AI启蒙动画创作大赛",
+      "百科",
+      "少儿",
+      "科学",
+      "百科大全",
+      "科普知识",
+      "亲子",
+      "亲子科普",
+      "少儿科普",
+      "少儿百科"
+    ],
+    "count": 192,
+    "section": "k12",
+    "updated": "2026-11-30",
+    "latest": "2026.11.29",
+    "created": "2026-11-30",
+    "enabled": true,
+    "cover": "http://i1.hdslb.com/bfs/archive/14de36b0afc9b056e2593897414d6283103425a0.jpg",
+    "section_title": "中小学教育",
+    "section_enabled": true,
+    "last_at": "2026-11-30 08:22",
+    "last_mode": "url",
+    "last_mode_label": "按链接采集"
+  },
+  {
+    "id": "bv1bp5q6aeru",
+    "type": "single",
+    "title": "央视推荐的儿童科普动画",
+    "slogan": "单条视频精选 · 点击进入详情页",
+    "source": {
+      "platform": "bilibili",
+      "name": "糖果老师动画站",
+      "url": "https://space.bilibili.com/3546892522752684/video"
+    },
+    "keyword": "BV1bP5Q6aEru",
+    "tags": [
+      "科普",
+      "化学",
+      "生物",
+      "科学",
+      "儿童科普纪录篇",
+      "科普动画",
+      "儿童科普"
+    ],
+    "count": 1,
+    "section": "k12",
+    "updated": "2026-11-30",
+    "latest": "2026.05.14",
+    "created": "2026-11-30",
+    "enabled": true,
+    "cover": "http://i1.hdslb.com/bfs/archive/93909d3882968cce946782d1786a9d38b0945c4d.jpg",
+    "section_title": "中小学教育",
+    "section_enabled": true,
+    "last_at": "2026-11-30 08:20",
+    "last_mode": "url",
+    "last_mode_label": "按链接采集"
+  },
+  {
+    "id": "bv186va6geqy",
+    "type": "single",
+    "title": "九岁精通地理",
+    "slogan": "单条视频精选 · 点击进入详情页",
+    "source": {
+      "platform": "bilibili",
+      "name": "小禾老师动画站",
+      "url": "https://space.bilibili.com/3706987967679076/video"
+    },
+    "keyword": "BV186Va6GEQY",
+    "tags": [
+      "地理",
+      "中国",
+      "九岁精通地理】地理启蒙动画地理大百科",
+      "九岁精通地理】地理启蒙动画地理大百",
+      "九岁精通地理】地理启蒙动画地理",
+      "九岁精通地理】地理启蒙动画",
+      "九岁精通地理】地理启蒙动画地",
+      "九岁精通地理】地理启蒙动画地理大",
+      "九岁精通地理地理启蒙动画",
+      "中国地理"
+    ],
+    "count": 1,
+    "section": "k12",
+    "updated": "2026-11-30",
+    "latest": "2026.05.30",
+    "created": "2026-11-30",
+    "enabled": true,
+    "cover": "http://i0.hdslb.com/bfs/archive/e86d4369958eb63148ce53e00c07376cab3c313c.jpg",
+    "section_title": "中小学教育",
+    "section_enabled": true,
+    "last_at": "2026-11-30 08:19",
+    "last_mode": "url",
+    "last_mode_label": "按链接采集"
+  },
+  {
+    "id": "bv1jk7dzaero",
+    "type": "single",
+    "title": "地理大百科",
+    "slogan": "单条视频精选 · 点击进入详情页",
+    "source": {
+      "platform": "bilibili",
+      "name": "满分知识课堂",
+      "url": "https://space.bilibili.com/3546649653676746/video"
+    },
+    "keyword": "BV1jK7DzAERo",
+    "tags": [
+      "知识",
+      "地理",
+      "地理启蒙动画",
+      "地理大百科启蒙动画视频",
+      "欲望",
+      "动画视频",
+      "兴趣"
+    ],
+    "count": 1,
+    "section": "k12",
+    "updated": "2026-11-30",
+    "latest": "2025.06.02",
+    "created": "2026-11-30",
+    "enabled": true,
+    "cover": "http://i0.hdslb.com/bfs/archive/3300b6fe0707d4588cf2b8643183368a00689f56.png",
+    "section_title": "中小学教育",
+    "section_enabled": true,
+    "last_at": "2026-11-30 08:18",
+    "last_mode": "url",
+    "last_mode_label": "按链接采集"
+  },
+  {
+    "id": "bv1mvkmyzeem",
+    "type": "series",
+    "title": "工程动画",
+    "slogan": "共收录 2 集 · 点击分集在当前页播放",
+    "source": {
+      "platform": "bilibili",
+      "name": "智识科普",
+      "url": "https://space.bilibili.com/362696274/video"
+    },
+    "keyword": "BV1MVkmYZEem",
+    "tags": [
+      "土木工程",
+      "科普",
+      "科普知识",
+      "雕像",
+      "总统山"
+    ],
+    "count": 2,
+    "section": "ai-video",
+    "updated": "2026-11-30",
+    "latest": "2025.10.12",
+    "created": "2026-11-30",
+    "enabled": true,
+    "cover": "http://i2.hdslb.com/bfs/archive/3d1b27a167ab209bb32e1543fba53f760067fe03.jpg",
+    "section_title": "AI生成物",
+    "section_enabled": true,
+    "last_at": "2026-11-30 08:15",
+    "last_mode": "url",
+    "last_mode_label": "按链接采集"
+  },
+  {
+    "id": "bv1gm17zpe29",
+    "type": "series",
+    "title": "智识科普",
+    "slogan": "共收录 2 集 · 点击分集在当前页播放",
+    "source": {
+      "platform": "bilibili",
+      "name": "智识科普",
+      "url": "https://space.bilibili.com/362696274/video"
+    },
+    "keyword": "BV1Cj14zLEfZ",
+    "tags": [
+      "科学",
+      "人文",
+      "自然",
+      "科普",
+      "文化",
+      "月亮"
+    ],
+    "count": 2,
+    "section": "ai-video",
+    "updated": "2026-11-30",
+    "latest": "2026.11.27",
+    "created": "2026-11-30",
+    "enabled": true,
+    "cover": "http://i0.hdslb.com/bfs/archive/15a46f2f6aa4896ee30223c122703d4290a89405.jpg",
+    "section_title": "AI生成物",
+    "section_enabled": true,
+    "last_at": "2026-11-30 08:14",
+    "last_mode": "url",
+    "last_mode_label": "按链接采集"
+  },
+  {
+    "id": "topic-348838ac",
+    "type": "series",
+    "title": "宇宙探秘社",
+    "slogan": "共收录 81 集 · 点击分集在当前页播放",
+    "source": {
+      "platform": "bilibili",
+      "name": "宇宙探秘社",
+      "url": "https://space.bilibili.com/3690970845547024/video"
+    },
+    "keyword": "BV1AYhk6zEuK",
+    "tags": [
+      "天文",
+      "知识",
+      "科普",
+      "火星",
+      "探索宇宙"
+    ],
+    "count": 81,
+    "section": "ai-video",
+    "updated": "2026-11-30",
+    "latest": "2026.11.29",
+    "created": "2026-11-29",
+    "enabled": true,
+    "cover": "http://i2.hdslb.com/bfs/archive/ccb5300e25924da452733a2b3cb973bad6c0f2d8.jpg",
+    "section_title": "AI生成物",
+    "section_enabled": true,
+    "last_at": "2026-11-30 06:46",
+    "last_mode": "url",
+    "last_mode_label": "按链接采集"
+  },
+  {
+    "id": "bv1j4w16reys",
+    "title": "不上班靠AI提车买房！",
+    "slogan": "单条视频精选 · 点击进入详情页",
+    "source": {
+      "platform": "bilibili",
+      "name": "椰子酱的AI日常",
+      "url": "https://space.bilibili.com/3546380240947989/video"
+    },
+    "count": 1,
+    "type": "single",
+    "enabled": true,
+    "created": "2026-11-26",
+    "updated": "2026-11-30",
+    "keyword": "",
+    "cover": "http://i2.hdslb.com/bfs/archive/ca6323ceae54d29f7f5068dd8a98053d34fdc5c3.jpg",
+    "latest": "2026.11.11",
+    "tags": [
+      "B站AI无限竞技场",
+      "创业",
+      "日常",
+      "人工智能",
+      "生活记录",
+      "学习",
+      "AI",
+      "素人",
+      "AI绘画",
+      "AI副业"
+    ],
+    "section": "tech",
+    "section_title": "科技前沿",
+    "section_enabled": true
+  },
   {
     "id": "bv1xqhyzqenp",
     "type": "series",
@@ -493,7 +990,7 @@ window.COLLECTION_INDEX = [
     "created": "2026-11-26",
     "enabled": true,
     "cover": "https://i2.hdslb.com/bfs/archive/7f4ef0ca45c592134ca812cbbeb587835e60b5a9.jpg",
-    "section_title": "AI 与智能工具",
+    "section_title": "AI 学习与智能工具",
     "section_enabled": true
   },
   {
@@ -517,7 +1014,7 @@ window.COLLECTION_INDEX = [
     "enabled": true,
     "cover": "https://mmbiz.qpic.cn/mmbiz_jpg/eT2Hxs8JQmMYuUGAPiaibwuBm9JslsPRcDz78NnibsEBKY89feEvibT0Qkf4BT2F0SXsnnGsA6VVa0NSn1IiajTvwkUicMo9ekQ3XFVHzonAZduzo/0?wx_fmt=jpeg",
     "section_title": "人文与通识",
-    "section_enabled": false,
+    "section_enabled": true,
     "created": "2026-11-26"
   },
   {
@@ -543,17 +1040,17 @@ window.COLLECTION_INDEX = [
       "Agent"
     ],
     "count": 1,
-    "updated": "2026-11-26",
+    "updated": "2026-11-30",
     "latest": "2026.11.17",
     "section": "ai",
+    "enabled": true,
     "cover": "http://i2.hdslb.com/bfs/archive/4da6ca7a7f48bc0135a58ef20c4f1af98f87cb24.jpg",
-    "section_title": "AI 与智能工具",
+    "section_title": "AI 学习与智能工具",
     "section_enabled": true,
     "last_at": "2026-11-26 16:50",
     "last_mode": "url",
     "last_mode_label": "按链接采集",
-    "created": "2026-11-26",
-    "enabled": false
+    "created": "2026-11-26"
   },
   {
     "id": "topic-4e6ee53f",
@@ -578,7 +1075,7 @@ window.COLLECTION_INDEX = [
     "latest": "2026.11.24",
     "section": "ai",
     "cover": "https://i0.hdslb.com/bfs/archive/cd52743195fa9e690f91595ccd588976ae7790cc.jpg",
-    "section_title": "AI 与智能工具",
+    "section_title": "AI 学习与智能工具",
     "section_enabled": true,
     "last_at": "2026-11-26 09:42",
     "last_mode": "keyword",
@@ -679,7 +1176,7 @@ window.COLLECTION_INDEX = [
       "LLM"
     ],
     "section": "ai",
-    "section_title": "AI 与智能工具",
+    "section_title": "AI 学习与智能工具",
     "section_enabled": true
   },
   {
@@ -710,38 +1207,5 @@ window.COLLECTION_INDEX = [
     "section_title": "科技前沿",
     "section_enabled": true,
     "created": "2026-11-26"
-  },
-  {
-    "id": "bv1j4w16reys",
-    "title": "不上班靠AI提车买房！",
-    "slogan": "单条视频精选 · 点击进入详情页",
-    "source": {
-      "platform": "bilibili",
-      "name": "椰子酱的AI日常",
-      "url": "https://space.bilibili.com/3546380240947989/video"
-    },
-    "count": 1,
-    "type": "single",
-    "enabled": true,
-    "created": "2026-11-26",
-    "updated": "2026-11-25",
-    "keyword": "",
-    "cover": "http://i2.hdslb.com/bfs/archive/ca6323ceae54d29f7f5068dd8a98053d34fdc5c3.jpg",
-    "latest": "2026.11.11",
-    "tags": [
-      "B站AI无限竞技场",
-      "创业",
-      "日常",
-      "人工智能",
-      "生活记录",
-      "学习",
-      "AI",
-      "素人",
-      "AI绘画",
-      "AI副业"
-    ],
-    "section": "ai",
-    "section_title": "AI 与智能工具",
-    "section_enabled": true
   }
 ];

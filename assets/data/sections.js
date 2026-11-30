@@ -23,15 +23,15 @@ window.SECTIONS = [
     "description": "6–18 岁学科、启蒙与学习方法",
     "order": 3,
     "enabled": true,
-    "count": 13
+    "count": 24
   },
   {
     "id": "ai",
-    "title": "AI 与智能工具",
+    "title": "AI 学习与智能工具",
     "description": "全龄；大模型、Agent、AI 开发与 AI 应用",
     "order": 4,
     "enabled": true,
-    "count": 5
+    "count": 4
   },
   {
     "id": "tech",
@@ -39,7 +39,7 @@ window.SECTIONS = [
     "description": "全龄；芯片、算力、机器人、航天与新能源",
     "order": 5,
     "enabled": true,
-    "count": 1
+    "count": 2
   },
   {
     "id": "tools",
@@ -54,7 +54,7 @@ window.SECTIONS = [
     "title": "人文与通识",
     "description": "全龄；城市、历史、文化与地理",
     "order": 7,
-    "enabled": false,
+    "enabled": true,
     "count": 1
   },
   {
@@ -64,5 +64,13 @@ window.SECTIONS = [
     "order": 9,
     "enabled": true,
     "count": 1
+  },
+  {
+    "id": "ai-video",
+    "title": "AI生成物",
+    "description": "",
+    "order": 10,
+    "enabled": true,
+    "count": 3
   }
 ];

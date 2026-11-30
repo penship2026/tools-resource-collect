@@ -199,7 +199,8 @@ window.COLLECTION_DATA["bv1uks66oeeh"] = {
       "total": 1
     }
   ],
-  "updated": "2026-11-26",
+  "updated": "2026-11-30",
   "latest": "2026.11.17",
-  "section": "ai"
+  "section": "ai",
+  "enabled": true
 };

@@ -28,7 +28,7 @@ window.COLLECTION_DATA["bv1j4w16reys"] = {
   "type": "single",
   "enabled": true,
   "created": "",
-  "updated": "2026-11-25",
+  "updated": "2026-11-30",
   "keyword": "",
   "cover": "http://i2.hdslb.com/bfs/archive/ca6323ceae54d29f7f5068dd8a98053d34fdc5c3.jpg",
   "latest": "2026.11.11",
@@ -44,5 +44,5 @@ window.COLLECTION_DATA["bv1j4w16reys"] = {
     "AI绘画",
     "AI副业"
   ],
-  "section": "ai"
+  "section": "tech"
 };

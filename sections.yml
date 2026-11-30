@@ -28,7 +28,7 @@ sections:
     description: "6–18 岁学科、启蒙与学习方法"
 
   - id: ai
-    title: "AI 与智能工具"
+    title: "AI 学习与智能工具"
     age_min_months: null
     age_max_months: null
     order: 4
@@ -56,7 +56,7 @@ sections:
     age_min_months: null
     age_max_months: null
     order: 7
-    enabled: false
+    enabled: true
     description: "全龄；城市、历史、文化与地理"
 
   - id: movie-calsses
@@ -64,5 +64,13 @@ sections:
     age_min_months: null
     age_max_months: null
     order: 9
+    enabled: true
+    description: ""
+
+  - id: ai-video
+    title: "AI生成物"
+    age_min_months: null
+    age_max_months: null
+    order: 10
     enabled: true
     description: ""

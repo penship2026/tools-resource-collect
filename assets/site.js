@@ -11,4 +11,4 @@ window.EDITORIAL = {
     "pin_at": "2026-11-27 13:26"
   }
 };
-window.SITE_CONFIG_UPDATED = "2026-11-28";
+window.SITE_CONFIG_UPDATED = "2026-11-30";

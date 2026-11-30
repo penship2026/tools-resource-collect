@@ -869,3 +869,14 @@ Chrome 无头截图三页面全部正常:首页卡片标签独立行两行截断
 - 播放降级:番剧是版权内容(`copyright=2`,`player.bilibili.com` 匿名访问必然要求登录 / 大会员),详情页不再生成 iframe,改为「版权番剧 · 需 B站 大会员」说明块 + 「前往 B站 观看」;`Render.parts` 的整季目录对 PGC 输出外链 chip(`pgc-chip`,新窗口打开 B站),不再切当前播放区。样式补 `.pgc-notice` 与 `.pgc-chip`。
 - 文档:README 采集规则补「B站番剧(PGC)」一条、按链接入口与 CLI 示例补 ss / ep 用法;CLI 文件头说明同步。
 - 验收:新增 `BangumiTest` 6 例(链接识别、条目字段/https 封面、整季目录结构与毫秒换秒、ss 整季、ep 单集、ep 不存在报错)全部通过;`tests/test_generate.py` 51 例通过;`node --check assets/render.js` 通过;真实番剧 ss33622 在临时数据目录跑通写入(25 集、`series`、season 目录 25 条、索引正常);node 渲染校验 PGC 详情页无 iframe、有说明块、目录为 2 个外链 chip。
+
+## 四十四、NAS 部署方案与 Docker 配置改造(2026-11-30)
+
+- 背景:要在群晖 / 飞牛上「本地采集 + 局域网看站点」。`collector/server.py` 已具备 full 模式(静态托管 + `/api/*` 同端口)、`--lan` / `--public --token`、`--api-only`,单容器 8765 即可满足;但原有 Docker 配置有三个缺口。
+- 缺口一:compose 只挂 `assets/data` 与 `backups`,`sections.yml` / `topics.yml` / `site.yml` 留在容器临时层,重建容器后板块配置、定时清单、置顶回滚,并会让 `--verify` 报「注册表不一致」。改为整目录 `- .:/app` 挂载。
+- 缺口二:镜像无 `git`,`.git` 未挂载,设置页「Git 数据同步」必失败。镜像补 `git` / `openssh-client` / `ca-certificates`。
+- 缺口三:`COPY . /app` 把代码、`.git`、备份一起烤进镜像,改数据要重建。改为镜像只装运行时,代码随目录挂载,升级走 `git pull + docker compose restart`;新增 `.dockerignore` 缩小构建上下文。
+- 权限:compose 增加 `user: "${PUID:-1000}:${PGID:-1000}"`,避免容器 root 把数据写成 root 导致 Mac/SMB 无法编辑;端口改 `${COLLECT_PORT:-8765}`,并给 Dockerfile 加 healthcheck。
+- 文档:新增 `docs/ops/NAS-DEPLOY.md`(现状盘点、旧配置缺口、架构、群晖/飞牛步骤、权限、三档访问方式、风险、验收、运维命令、旧配置迁移);`docs/ops/DEPLOY.md` 第一/三/四/五/九章同步整目录挂载、PUID、镜像不内置代码与升级方式;README 部署段补 NAS 文档入口;WORKLOG 记本节。
+- 关键坑:容器内 `server.py` 默认只绑 `127.0.0.1`,宿主端口映射打不进来(容器 Up 但浏览器连不上)。Dockerfile 的 CMD 改为 `--lan`,让容器内监听 `0.0.0.0`;外网改用 compose 的 `command` 覆盖为 `--public --token`。
+- 验收:`docker compose config` 解析通过(整目录挂载、`user: 501:20`、端口映射正确);按容器同参数 `server.py 18999 --lan` 本地起服务,`/api/health` 返回 `writable/index_ok` 均为 true,`/index.html` 与 `/collect.html` 均 200。本机 Docker 守护进程未启动,镜像构建与容器实跑未执行,待 NAS 首次部署时按 `NAS-DEPLOY.md` 第八节清单核对。

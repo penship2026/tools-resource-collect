@@ -2,13 +2,19 @@ services:
   video-collect:
     build: .
     container_name: video-collect
+    # 以共享文件夹属主身份运行,避免容器(root)把数据写成 root 后 Mac/SMB 无法编辑。
+    # 群晖 / 飞牛 上先用 `ls -ld <目录>` 与 `id -u/-g <用户>` 查到真实 uid/gid,
+    # 写进同目录 .env(PUID=1026 / PGID=100)或直接改这里;默认 1000。
+    user: "${PUID:-1000}:${PGID:-1000}"
     ports:
-      - "8765:8765"
+      - "${COLLECT_PORT:-8765}:8765"
     volumes:
-      # 采集只写 assets/data(索引 + collections 各单元),挂载到宿主机,容器重建后数据不丢
-      # 采集端与展示端分离部署时,让两个容器挂载同一份宿主机目录即可共享数据
-      - ./assets/data:/app/assets/data
-      - ./backups:/app/backups
+      # 整目录挂载:代码、assets/data、sections/topics/site.yml、.git 全部留在宿主机。
+      # - 容器重建/升级不会丢板块配置与置顶;
+      # - 设置页「Git 数据同步」需要 .git 与 git 二进制,两者都由挂载 + 镜像提供;
+      # - 改代码后 git pull + restart 即生效,无需重建镜像。
+      # 采集端与展示端分离部署时,让两个容器挂载同一份宿主机目录即可共享数据。
+      - .:/app
     environment:
       - TZ=Asia/Shanghai
       - PYTHONUNBUFFERED=1
@@ -16,4 +22,10 @@ services:
       # - SERVER_ROLE=api
       # 自定义数据目录时,两端设置相同的值(相对路径按 /app 解析):
       # - VIDEO_DATA_DIR=/app/assets/data
+      # 采集需要走代理时(NAS 不能直连外网):
+      # - HTTP_PROXY=http://192.168.1.10:7890
+      # - HTTPS_PROXY=http://192.168.1.10:7890
+    # 默认使用镜像里的 --lan(容器内监听 0.0.0.0,否则宿主端口映射打不进来)。
+    # 外网访问:改用下面这行命令并设置口令;不要把 8765 裸奔到公网。
+    # command: ["python3", "collector/server.py", "8765", "--public", "--token", "换成你的口令"]
     restart: unless-stopped

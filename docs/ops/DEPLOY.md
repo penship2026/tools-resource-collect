@@ -16,6 +16,8 @@
 
 **两种形态可以并存**：展示端始终是纯静态；`server.py` 只在需要交互采集时临时启动，不对外暴露。若你确实要让 `server.py` 直接对外提供站点（旧做法），**必须**加口令启动（见「安全基线」）。形态 A 的定时任务配置见 `docs/ops/GITHUB-PAGES.md` 3.2 与本文第十章。
 
+> 群晖 / 飞牛 NAS 想「在 NAS 上采集、也在 NAS 上看站点」时，走 **Docker 常驻**形态；完整分析与取舍见 `docs/ops/NAS-DEPLOY.md`，本文第三、四、五章是其落地步骤。
+
 ---
 
 ## 一、部署前须知（三点必看）
@@ -24,7 +26,7 @@
 |---|---|---|
 | Python | 3.8+ | 仅用标准库，无需 `pip install` 任何依赖 |
 | 出站网络 | 能访问 `api.bilibili.com` | 采集时要请求 B站公开搜索接口；服务器/NAS 需能出网 |
-| 可写目录 | `assets/data/`、`assets/data/collections/` | 采集只写这两个数据目录（索引 + 各采集单元），运行用户必须对其有写权限；页面目录无需写权限 |
+| 可写目录 | `assets/data/`、`assets/data/collections/`，以及根目录 `sections.yml`、`topics.yml`、`site.yml`（含派生 `assets/site.js`） | 采集写数据目录；设置页改板块 / 单元主题 / 置顶会写根目录 yml，容器部署时这些文件必须落在持久挂载里，否则重建即回滚 |
 
 **时区（重要）**：`generate.py` 用 `datetime.fromtimestamp()` 按**系统本地时区**格式化发布日期。若服务器/容器是 UTC 时区，日期会显示成北京时间的前一天。部署务必设为东八区：
 
@@ -131,7 +133,7 @@ sudo nginx -t && sudo systemctl reload nginx
 
 ### 准备共享文件夹
 
-在 File Station 新建共享文件夹，例如 `docker/video-collect`，把项目文件上传进去，最终目录结构：
+在 File Station 新建共享文件夹，例如 `docker/video-collect`，把项目文件上传进去（想用 `git pull` 升级就保留 `.git`，用 `git clone` 更省事），最终目录结构：
 
 ```
 /docker/video-collect/
@@ -153,8 +155,10 @@ sudo nginx -t && sudo systemctl reload nginx
 1. 打开 **Container Manager → 项目 → 新增**。
 2. 项目名填 `video-collect`，路径选择刚上传的 `docker/video-collect` 文件夹。
 3. 来源选择 **使用现有的 docker-compose.yml**（或在编辑框粘贴本仓库 `docker-compose.yml` 的内容）。
-4. 勾选「启动项目」。容器会按 `Dockerfile` 自动构建并运行。
+4. 勾选「启动项目」。容器会按 `Dockerfile` 自动构建并运行；项目目录整份挂载进容器，代码与配置都不进镜像。
 5. 浏览器访问 `http://群晖IP:8765/collect.html`。
+6. 若提示权限不足（采集报错、设置页保存失败），把共享文件夹属主 uid/gid 写进同目录 `.env`：
+   `PUID=<id -u 用户名>`、`PGID=<id -g 用户名>`，然后 `docker compose up -d` 重建容器。
 
 > 若 DSM 6.x 没有「项目」功能：用 Docker 套件 → 映像 → 新增 → 从 Dockerfile 构建，选中项目文件夹构建镜像；再「启动」容器，本地端口 8765、容器端口 8765，并挂载 `assets/data` 目录（采集单元数据都在其中）。
 
@@ -179,7 +183,14 @@ sudo docker compose logs -f         # 查看日志
 
 ### 权限注意
 
-群晖上容器默认以 root 运行，通常可写。若你改用非 root 用户运行，需确保 `assets/data` 对运行用户可写（File Station 里调整权限，或 SSH `chmod`）。
+容器默认以 `PUID/PGID`（compose 里默认 `1000:1000`）运行，**不匹配共享文件夹属主时会写不进去**，表现为采集报「Permission denied」、设置页保存失败。先查属主再定：
+
+```bash
+ls -ld /volume1/docker/tools-resource-collect
+id -u <你的群晖用户名>; id -g <你的群晖用户名>
+```
+
+把结果写进同目录 `.env`（`PUID=` / `PGID=`）。若确实不想处理权限，可删掉 compose 的 `user:` 一行退回 root 运行——能跑通，但写出的数据文件属主是 root，之后 Mac 通过 SMB / Git 编辑会遇到权限问题，不推荐长期使用。
 
 ---
 
@@ -200,9 +211,11 @@ sudo docker compose logs -f         # 查看日志
 
   ```bash
   cd /vol1/1000/Docker/video-collect   # 路径按实际调整
-  sudo docker compose up -d --build
+  sudo docker compose up -d            # 首次构建镜像;之后改代码只需 restart
   sudo docker compose ps
   ```
+
+- 与群晖一样，compose 的 `user: "${PUID:-1000}:${PGID:-1000}"` 要与文件夹属主一致；在飞牛 SSH 里 `ls -ld` + `id -u/-g` 查，写进 `.env` 或改 compose。
 
 ### 3. 访问
 
@@ -221,17 +234,21 @@ sudo docker compose logs -f         # 查看日志
 ```dockerfile
 FROM python:3.12-slim
 ENV PYTHONUNBUFFERED=1 TZ=Asia/Shanghai
-RUN apt-get update && apt-get install -y --no-install-recommends tzdata \
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      tzdata git openssh-client ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
-COPY . /app
 EXPOSE 8765
-# 采集代码在 collector/,server.py 自动把项目根 /app 作为静态托管根目录
-CMD ["python3", "collector/server.py", "8765"]
+HEALTHCHECK ... CMD python3 -c "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8765/api/health')"
+CMD ["python3", "collector/server.py", "8765", "--lan"]
 ```
 
+- **镜像不内置代码**：项目目录整份 bind mount 到 `/app`，所以 `Dockerfile` 里没有 `COPY . /app`。
+- **必须监听 `0.0.0.0`**：`server.py` 默认只绑 `127.0.0.1`，容器里那样绑，宿主机的端口映射打不进来（表现为「容器 Up 但浏览器连不上」）。所以容器默认带 `--lan`。
 - 无需 `pip install`：程序只用 Python 标准库。
 - `TZ=Asia/Shanghai` + tzdata：解决发布日期差 8 小时的问题。
+- `git` / `openssh-client`：给设置页「Git 数据同步」用。
+- `.dockerignore` 排除 `.git`、`backups`、缓存与草稿，构建上下文很小。
 
 ### `docker-compose.yml` 关键点
 
@@ -240,27 +257,30 @@ services:
   video-collect:
     build: .
     container_name: video-collect
+    user: "${PUID:-1000}:${PGID:-1000}"   # 与共享文件夹属主一致
     ports:
-      - "8765:8765"
+      - "${COLLECT_PORT:-8765}:8765"
     volumes:
-      - ./assets/data:/app/assets/data   # 索引 + 各采集单元数据(含 collections/)
-      - ./backups:/app/backups           # 备份压缩包
+      - .:/app                            # 整目录:代码 + 数据 + yml 配置 + .git
     environment:
       - TZ=Asia/Shanghai
       - PYTHONUNBUFFERED=1
-      # 仅跑采集端时加:- SERVER_ROLE=api
-    restart: unless-stopped             # 开机自启、崩溃重启
+      # - SERVER_ROLE=api                 # 仅采集端
+      # - HTTP_PROXY=http://192.168.1.10:7890
+    restart: unless-stopped
 ```
 
-- **数据卷必须保留**：采集只写容器内 `/app/assets/data`（索引 + `collections/` 各单元），挂载到宿主机后，重建/升级容器数据也不丢。各展示页是固定模板，随代码部署，不需挂载。
-- `restart: unless-stopped`：NAS/服务器重启后自动拉起服务。
+- **为什么整目录挂载**：只挂 `assets/data` 时，`sections.yml` / `topics.yml` / `site.yml` 留在容器临时层，容器一重建，板块配置、定时清单、置顶全部回滚，还会让 `--verify` 报「板块注册表不一致」。整目录挂载同时让 `.git` 可用于设置页推送。
+- **`PUID` / `PGID`**：容器默认 root 会把数据写成 root，Mac 通过 SMB/git 就改不动；用共享文件夹属主的 uid/gid 运行。
+- **`restart: unless-stopped`**：NAS/服务器重启后自动拉起服务；容器重启会中断正在跑的采集，但不影响已落盘数据。
+- **公网口令模式**：把 `command:` 改为 `["python3","collector/server.py","8765","--public","--token","<口令>"]`，不要把 8765 裸奔到公网。
 
 ### 常用运维命令
 
 ```bash
-docker compose up -d --build   # 构建并启动（改了代码后重新构建）
-docker compose restart         # 重启
-docker compose down            # 停止并删除容器（数据卷不受影响）
+docker compose up -d --build   # 首次部署或 Dockerfile/系统依赖变化时构建
+docker compose restart         # 改代码(git pull)后重启,不必重建镜像
+docker compose down            # 停止并删除容器(整目录挂载,数据与配置不受影响)
 docker compose logs -f         # 实时日志
 docker compose ps              # 查看状态
 ```
@@ -351,10 +371,10 @@ server {
 
 ## 九、更新代码与数据备份
 
-**更新程序**：上传新的 `server.py`/`generate.py`/`Dockerfile` 后重启服务。
+**更新程序**：整目录挂载后，代码不在镜像里，改代码只需拉取 + 重启，**不必重建镜像**。
 
-- systemd：`sudo systemctl restart video-collect`
-- Docker：`docker compose up -d --build`
+- Docker（NAS / 服务器）：`git pull` → `docker compose restart`；只有 `Dockerfile` / 系统依赖变化时才 `docker compose up -d --build`
+- systemd：`git pull` → `sudo systemctl restart video-collect`
 
 **备份数据**：采集产出只有 `assets/data/index.js`（索引 + 显示开关）和 `assets/data/collections/*.js`（各采集单元）。各展示页和程序不随采集变化，随代码版本管理，无需备份。用内置工具（纯标准库，无需安装依赖）：
 
@@ -371,7 +391,7 @@ python3 collector/backup_data.py backup --out /mnt/nas/backup            # 备�
 - 定时备份：配合 cron 或 NAS 计划任务，先 `cd` 到项目目录再执行 `backup`，并把 `VIDEO_BACKUP_DIR` 指向 NAS 共享文件夹。
 - 旧版 `topics/*.html` 与根目录 `assets/data/*.js` 已于 2026-11-26 删除并完成迁移,`--migrate` 与 `LEGACY_DIR` 等遗留代码同批移除（需要旧文件时从 git 历史恢复）。还原历史数据后先执行 `--verify` 并访问 `/api/topics` 确认单元数正确、首页封面正常。
 
-**升级不丢数据**：Docker 场景因已挂载 `assets/data`，`down` 再 `up` 数据仍在；直接覆盖代码文件重启亦可。
+**升级不丢数据**：Docker 场景整目录挂载（代码、`assets/data`、`*.yml`、`.git` 都在宿主机），`down` 再 `up` 数据与配置仍在；`git pull` 后 `restart` 即生效。
 
 ---
 

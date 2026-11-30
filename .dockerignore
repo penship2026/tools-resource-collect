@@ -1,0 +1,14 @@
+# 构建上下文排除项:镜像只装运行时,代码靠 docker-compose 的 `- .:/app` 挂载
+.git
+.gitignore
+.gitattributes
+backups/
+__pycache__/
+*.py[cod]
+.workbuddy/
+.vscode/
+.idea/
+.DS_Store
+node_modules/
+tools/ai-template/drafts/
+assets/data/collections/

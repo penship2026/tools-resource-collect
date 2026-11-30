@@ -227,7 +227,7 @@ http://电脑局域网IP:8765/collector/settings.html
 
 `--lan` 会把采集与设置接口暴露给同一局域网，只建议在可信网络临时使用，用完 `Ctrl+C` 关闭。设置页的 Origin 白名单已覆盖本机、内网 IP 和 `.local` 主机名，手机访问时保存、立即执行和 Git 推送不会被 CSRF 校验误拦。
 
-部署后自检 `<地址>/api/health`,应返回 JSON 且 `writable: true`、`index_ok: true`。反向代理需把 `/api/*` 转发到该进程,并用 `location /` 整体转发;只要该地址能从公网访问,就应使用 `--public --token` 启动,详见 `docs/ops/DEPLOY.md` 的「安全基线」。静态站托管到 GitHub Pages 见 `docs/ops/GITHUB-PAGES.md`。
+部署后自检 `<地址>/api/health`,应返回 JSON 且 `writable: true`、`index_ok: true`。反向代理需把 `/api/*` 转发到该进程,并用 `location /` 整体转发;只要该地址能从公网访问,就应使用 `--public --token` 启动,详见 `docs/ops/DEPLOY.md` 的「安全基线」。静态站托管到 GitHub Pages 见 `docs/ops/GITHUB-PAGES.md`。群晖 / 飞牛 NAS 想在本地采集并直接打开站点,走 Docker 常驻形态,完整方案见 `docs/ops/NAS-DEPLOY.md`(单容器 8765、整目录挂载、`PUID/PGID`)。
 
 采集端与展示端可分离部署(同机/同容器共享数据目录,或不同机器挂载同一共享卷),两端用相同的环境变量 `VIDEO_DATA_DIR` 指向共享目录即可。
 

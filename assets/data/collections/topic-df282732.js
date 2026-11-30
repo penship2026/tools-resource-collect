@@ -12,14 +12,14 @@ window.COLLECTION_DATA["topic-df282732"] = {
   "keyword": "SpringAI",
   "tags": [
     "程序员",
-    "AI",
     "编程",
     "Java后端开发",
     "大模型开发",
     "Spring AI",
-    "后端转AI",
     "Java",
+    "Spring",
     "Agent",
+    "Spring Boot",
     "AI开发"
   ],
   "count": 4,
@@ -46,7 +46,7 @@ window.COLLECTION_DATA["topic-df282732"] = {
       "bv": "BV1Hnsb6UEJZ",
       "url": "https://www.bilibili.com/video/BV1Hnsb6UEJZ/",
       "cover": "https://i1.hdslb.com/bfs/archive/e5a25dbedaa53a215c24c80a3a0ab74bb9b8cd20.jpg",
-      "views": "4124",
+      "views": "4146",
       "date": "2026.11.19",
       "ts": 1795076284,
       "author": "徐庶AI实战",
@@ -85,7 +85,7 @@ window.COLLECTION_DATA["topic-df282732"] = {
   "platforms": [
     "bilibili"
   ],
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "latest": "2026.11.24",
   "created": "2026-11-26",
   "enabled": true

@@ -859,3 +859,13 @@ Chrome 无头截图三页面全部正常:首页卡片标签独立行两行截断
 - 数据修复:执行一次注册表同步,补齐缺失的 `ai-video`、把 `humanities` 的 enabled 与 yml 对齐;`--rebuild` 复跑后 23 个单元、9 个板块自检通过。
 - 测试:新增 `SettingsSaveSyncTest` 4 例(临时数据目录,先写对齐的 sections.js,再新增板块/切启用/制造漂移后用 save_topic 自愈),锁住「保存后 verify 必须通过且 js 已更新」。同时把 3 处写死「7 个板块」的旧断言改为按当前配置计数,`test_sections_reserved_ranges` 不再断言自定义板块的启停状态。
 - 验收:183 例中仅 1 失败 1 报错(本机模型 Key / 工作台冒烟依赖真实模型,与本次无关);`--verify` 与 `--rebuild` 均输出「自检通过」。
+
+## 四十三、B站番剧(PGC)按链接采集(2026-11-30)
+
+- 问题:粘贴 `https://www.bilibili.com/bangumi/play/ss33622` 采集直接失败,报「未能从链接中解析出 BV 号」。原因是 `detect_platform` 只按域名判成 `bilibili` 就进 `_collect_bilibili_single`,而该分支只认 BV 号 / b23 短链;番剧的 `is_season_display=False`、`season_id=None`、无 `ugc_season`,现有 view + 合集逻辑完全不适用。
+- 接口实测:`pgc/view/web/season` 同时接受 `season_id` 与 `ep_id`,一次返回整季目录(标题/评分/正片每集的 `ep_id/bvid/cid/show_title/cover/pub_time/duration(毫秒)/badge` 与扩展分区);`pgc/view/web/ep`、`pgc/season/episode/info` 均 404。
+- 新增解析:`extract_bangumi(text)` 识别 `/bangumi/play/ss<id>` 与 `ep<id>`,b23 短链会跟随跳转,文案含 BV 时直接返回 None(BV 走原视频分支,不多发请求);`collect_by_url` 在渠道分派前先做番剧判断。
+- 采集语义:`ss` 链接采整季(`type=series`,每集一条记录,单元 id `ss<season_id>`);`ep` 链接默认只采该集(`single`,单元 id `ep<ep_id>`),同时把整季目录写进单元 `season` 字段。剧集地址用接口的 `/bangumi/play/ep<ep_id>`,标题用 `show_title`(如「第1集 猴王初问世」),日期用 `pub_time`,`duration` 从毫秒换算成秒;扩展分区默认不收录。
+- 播放降级:番剧是版权内容(`copyright=2`,`player.bilibili.com` 匿名访问必然要求登录 / 大会员),详情页不再生成 iframe,改为「版权番剧 · 需 B站 大会员」说明块 + 「前往 B站 观看」;`Render.parts` 的整季目录对 PGC 输出外链 chip(`pgc-chip`,新窗口打开 B站),不再切当前播放区。样式补 `.pgc-notice` 与 `.pgc-chip`。
+- 文档:README 采集规则补「B站番剧(PGC)」一条、按链接入口与 CLI 示例补 ss / ep 用法;CLI 文件头说明同步。
+- 验收:新增 `BangumiTest` 6 例(链接识别、条目字段/https 封面、整季目录结构与毫秒换秒、ss 整季、ep 单集、ep 不存在报错)全部通过;`tests/test_generate.py` 51 例通过;`node --check assets/render.js` 通过;真实番剧 ss33622 在临时数据目录跑通写入(25 集、`series`、season 目录 25 条、索引正常);node 渲染校验 PGC 详情页无 iframe、有说明块、目录为 2 个外链 chip。

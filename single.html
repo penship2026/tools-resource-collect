@@ -69,15 +69,15 @@
     }
 
     // 分集目录交互:点分集 / 分P 直接切当前 iframe 播放区,展开全部切换网格布局
+    // 番剧(PGC)没有内嵌播放器(frame 为 null):目录项是外链 chip,只保留展开/收起
     function mountPartsPlayer() {
       var frame = root.querySelector('.player-frame iframe');
-      if (!frame) return;
       var fallback = root.querySelector('.player-fallback a');
 
       function play(btn, strip) {
         var bvid = btn.getAttribute('data-play-bvid');
         var page = btn.getAttribute('data-play-page') || '1';
-        if (!bvid) return;
+        if (!bvid || !frame) return;
         frame.src = 'https://player.bilibili.com/player.html?bvid=' + encodeURIComponent(bvid) +
           '&page=' + encodeURIComponent(page) + '&autoplay=1&danmaku=0&high_quality=1&as_wide=1';
         if (fallback) {

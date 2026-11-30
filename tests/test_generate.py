@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "collector"))
@@ -653,6 +654,89 @@ class CollectTopicAccountTest(unittest.TestCase):
         self.assertTrue(res["ok"])
         self.assertEqual(res["added"], 1)
         self.assertIn("小红书不支持按账号限定", self.logs_text())
+
+
+class BangumiTest(unittest.TestCase):
+    """番剧(PGC)支持:链接识别、剧集条目、整季目录、采集分派。不联网。"""
+
+    SEASON = {
+        "title": "西游记",
+        "season_id": 33622,
+        "link": "https://www.bilibili.com/bangumi/play/ss33622",
+        "up_info": {"uname": "迷影社", "mid": 4856007},
+        "styles": ["奇幻", "剧情"],
+        "evaluate": "花果山石猴的故事",
+        "episodes": [
+            {"ep_id": 327107, "bvid": "BV1kv411z7F2", "title": "1",
+             "long_title": "猴王初问世", "show_title": "第1集 猴王初问世",
+             "cover": "http://i0.hdslb.com/bfs/bangumi/a.jpg", "pub_time": 1591934400,
+             "duration": 2668000,
+             "link": "https://www.bilibili.com/bangumi/play/ep327107"},
+            {"ep_id": 327108, "bvid": "BV1NA411q7xW", "title": "2",
+             "long_title": "官封弼马温", "show_title": "第2集 官封弼马温",
+             "cover": "//i0.hdslb.com/bfs/bangumi/b.jpg", "pub_time": 1591934400,
+             "duration": 2600000,
+             "link": "https://www.bilibili.com/bangumi/play/ep327108"},
+        ],
+        "section": [{"title": "相关推荐", "episodes": [
+            {"ep_id": 327999, "bvid": "BV15k4y1z7A9", "show_title": "主题曲",
+             "cover": "", "pub_time": 1591934400, "duration": 1000}]}],
+    }
+
+    def test_extract_bangumi_links(self):
+        self.assertEqual(generate.extract_bangumi(
+            "https://www.bilibili.com/bangumi/play/ss33622?spm_id_from=333.337.0.0"),
+            ("ss", "33622"))
+        self.assertEqual(generate.extract_bangumi(
+            "https://www.bilibili.com/bangumi/play/ep327107"), ("ep", "327107"))
+        # 普通视频/ BV 号不应被识别成番剧
+        self.assertIsNone(generate.extract_bangumi("https://www.bilibili.com/video/BV1Anhi6WEQH/"))
+        self.assertIsNone(generate.extract_bangumi("BV1Anhi6WEQH"))
+
+    def test_episode_item_is_pgc_and_https(self):
+        item = generate.bangumi_episode_item(self.SEASON["episodes"][0], self.SEASON)
+        self.assertEqual(item["key"], "bilibili:BV1kv411z7F2")
+        self.assertEqual(item["title"], "第1集 猴王初问世")
+        self.assertEqual(item["url"], "https://www.bilibili.com/bangumi/play/ep327107")
+        self.assertTrue(item["pgc"])
+        self.assertEqual(item["date"], "2020.06.12")
+        self.assertEqual(item["author"], "迷影社")
+        self.assertTrue(item["cover"].startswith("https://"))
+
+    def test_season_block_reuses_catalog_shape(self):
+        block = generate.bangumi_season_block(self.SEASON)
+        self.assertTrue(block["pgc"])
+        self.assertEqual(len(block["episodes"]), 2)
+        first = block["episodes"][0]
+        self.assertEqual(first["bvid"], "BV1kv411z7F2")
+        # 接口给的是毫秒,前端按秒展示
+        self.assertEqual(first["duration"], 2668)
+        self.assertTrue(first["url"].endswith("ep327107"))
+
+    def test_collect_ss_expands_whole_season(self):
+        with mock.patch.object(generate, "fetch_pgc_season", return_value=self.SEASON):
+            res = generate.collect_by_url("https://www.bilibili.com/bangumi/play/ss33622",
+                                          dry_run=True, log=lambda *_: None)
+        self.assertTrue(res["ok"], res.get("error"))
+        self.assertEqual(res["unit_id"], "ss33622")
+        self.assertEqual(res["type"], "series")
+        self.assertEqual(res["total"], 2)
+
+    def test_collect_ep_keeps_single_episode(self):
+        with mock.patch.object(generate, "fetch_pgc_season", return_value=self.SEASON):
+            res = generate.collect_by_url("https://www.bilibili.com/bangumi/play/ep327108",
+                                          dry_run=True, log=lambda *_: None)
+        self.assertTrue(res["ok"], res.get("error"))
+        self.assertEqual(res["unit_id"], "ep327108")
+        self.assertEqual(res["type"], "single")
+        self.assertEqual(res["total"], 1)
+
+    def test_collect_ep_missing_episode_errors(self):
+        with mock.patch.object(generate, "fetch_pgc_season", return_value=self.SEASON):
+            res = generate.collect_by_url("https://www.bilibili.com/bangumi/play/ep123456",
+                                          dry_run=True, log=lambda *_: None)
+        self.assertFalse(res["ok"])
+        self.assertIn("没有找到", res["error"])
 
 
 if __name__ == "__main__":

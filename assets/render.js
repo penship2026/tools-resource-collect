@@ -305,28 +305,35 @@
       '</span></span></div>';
   }
 
-  // 模板 A:B站视频(页内 iframe 播放)
+  // 模板 A:B站视频(页内 iframe 播放;番剧 PGC 为版权内容,只能外链)
   function renderBilibili(ctx) {
     var v = ctx.v, plat = ctx.plat;
     var iframeSrc = 'https://player.bilibili.com/player.html?bvid=' + encodeURIComponent(v.bv) +
       '&autoplay=0&danmaku=0&high_quality=1&as_wide=1';
+    // 番剧(版权内容)不做页内内嵌播放:公开站点没有登录态/大会员,播放器必然失败
+    var playerBlock = v.pgc
+      ? ('<div class="pgc-notice"><b>版权番剧 · 需 B站 大会员</b>' +
+          '<p>该内容为 B站 番剧(版权内容),本站只收录剧集目录与介绍,无法内嵌播放,请前往 B站 观看。</p></div>')
+      : ('<div class="player-frame"><iframe src="' + iframeSrc +
+          '" scrolling="no" frameborder="0" allowfullscreen="true" title="B站视频 ' + esc(v.bv) + '"></iframe></div>' +
+          '<div class="player-fallback">若上方播放器无法播放(部分 UP 主关闭了站外播放),请' +
+          '<a href="' + esc(v.url) + '" target="_blank" rel="noopener">前往 B站 观看 →</a></div>');
+    var pill = v.pgc ? 'B站 · 番剧' : 'B站 · 视频';
+    var bvLabel = v.pgc ? '剧集编号' : '视频编号';
     var rows = row('来源平台', esc(plat)) +
       row('发布者', esc(ctx.author)) +
       row('发布日期', esc(v.date)) +
       row('最近采集', fmtDate(ctx.topic.updated)) +
       tagsRow(ctx.tags) +
-      row('视频编号', esc(v.bv));
+      row(bvLabel, esc(v.bv));
     return '<div class="tpl-bili"><div class="single-layout">' +
       '<div>' +
-        '<div class="player-frame"><iframe src="' + iframeSrc +
-          '" scrolling="no" frameborder="0" allowfullscreen="true" title="B站视频 ' + esc(v.bv) + '"></iframe></div>' +
-        '<div class="player-fallback">若上方播放器无法播放(部分 UP 主关闭了站外播放),请' +
-          '<a href="' + esc(v.url) + '" target="_blank" rel="noopener">前往 B站 观看 →</a></div>' +
+        playerBlock +
         '<div class="parts-slot"></div>' +
         '<div class="desc-box"><h3>简介</h3><p>' + esc(v.desc || '该视频暂无简介。') + '</p></div>' +
       '</div>' +
       '<div class="detail">' +
-        '<span class="plat-pill" style="background:' + PLAT_COLORS['B站'] + '">B站 · 视频</span>' +
+        '<span class="plat-pill" style="background:' + PLAT_COLORS['B站'] + '">' + esc(pill) + '</span>' +
         '<h1>' + esc(v.title) + '</h1>' +
         '<p class="sub">' + esc(ctx.topic.slogan || '') + '</p>' +
         rows +
@@ -471,19 +478,31 @@
         '<div class="parts-scroll">' + chips + '</div></section>';
     }
 
-    function chip(no, title, duration, bvid, page) {
-      return '<button type="button" class="part-chip" data-play-bvid="' + esc(bvid) + '"' +
-        ' data-play-page="' + esc(page || 1) + '" title="在当前播放区播放: ' + esc(title) + '">' +
+    function chip(no, title, duration, bvid, page, link) {
+      var inner =
         '<span class="pc-no">' + esc(no) + '</span>' +
         '<span class="pc-t">' + esc(title) + '</span>' +
-        '<span class="pc-d">' + esc(fmtDur(duration)) + '</span></button>';
+        '<span class="pc-d">' + esc(fmtDur(duration)) + '</span>';
+      // 番剧(PGC)是版权内容,不能切当前播放区,点击直接在新窗口打开 B站 剧集页
+      if (link) {
+        return '<a class="part-chip pgc-chip" href="' + esc(link) + '" target="_blank" rel="noopener"' +
+          ' title="在新窗口打开 B站 观看: ' + esc(title) + '">' + inner + '</a>';
+      }
+      return '<button type="button" class="part-chip" data-play-bvid="' + esc(bvid) + '"' +
+        ' data-play-page="' + esc(page || 1) + '" title="在当前播放区播放: ' + esc(title) + '">' +
+        inner + '</button>';
     }
 
     if (season && Array.isArray(season.episodes) && season.episodes.length) {
+      var seasonPgc = !!season.pgc;
       var eps = season.episodes.map(function (e, idx) {
-        return chip(('0' + (idx + 1)).slice(-2), e.title || e.bvid, e.duration, e.bvid, 1);
+        return chip(('0' + (idx + 1)).slice(-2), e.title || e.bvid, e.duration, e.bvid, 1,
+          seasonPgc ? (e.url || '') : '');
       }).join('');
-      out += strip('所属合集 · ' + (season.title || 'B站合集'), '共 ' + season.episodes.length + ' 集,点分集在上方播放区直接切播', eps);
+      out += strip('所属合集 · ' + (season.title || 'B站合集'),
+        seasonPgc
+          ? '共 ' + season.episodes.length + ' 集,版权番剧,点集号在新窗口打开 B站(需大会员)'
+          : '共 ' + season.episodes.length + ' 集,点分集在上方播放区直接切播', eps);
     }
 
     if (parts.length > 1) {

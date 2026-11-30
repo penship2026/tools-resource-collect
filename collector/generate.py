@@ -21,6 +21,8 @@ series.html / single.html),由人工单独维护布局样式,通过 ?id= 读取�
   python3 generate.py "每天挖掘一个神奇网站"            # 按主题采集 B站(type=series)
   python3 generate.py "跟着动画学古文" --up "某个UP主"
   python3 generate.py "https://www.bilibili.com/video/BVxxx/" --url   # 按链接采集(type=single)
+  python3 generate.py "https://www.bilibili.com/bangumi/play/ss33622" --url  # 番剧整季(PGC)
+  python3 generate.py "https://www.bilibili.com/bangumi/play/ep327107" --url # 番剧单集(带整季目录)
   python3 generate.py "https://mp.weixin.qq.com/s/xxxx" --url         # 公众号文章(图文)
   python3 generate.py "https://xhslink.com/xxxx" --url                # 小红书笔记
   python3 generate.py --batch "链接1 链接2" --title "AI 与人的边界"     # 批量链接(可混合渠道,type=series)
@@ -2025,6 +2027,32 @@ def extract_bvid(text):
     return ""
 
 
+def extract_bangumi(text):
+    """从番剧链接/分享文案里解析 (kind, id):kind=ss 表示整季,ep 表示单集。
+
+    - 页面链接形如 /bangumi/play/ss33622、/bangumi/play/ep327107
+    - b23.tv 短链会先跟随跳转再判断
+    - 文案里已经带 BV 号时直接返回 None(属于普通视频,不额外发跳转请求)
+    """
+    text = (text or "").strip()
+    m = re.search(r"bangumi/play/(ss|ep)(\d+)", text)
+    if m:
+        return m.group(1), m.group(2)
+    if re.search(r"BV[0-9A-Za-z]{10}", text):
+        return None
+    short = re.search(r"https?://b23\.tv/[A-Za-z0-9]+", text)
+    if not short:
+        return None
+    try:
+        req = urllib.request.Request(short.group(0), headers=make_headers())
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            final = resp.geturl()
+    except Exception:
+        return None
+    m = re.search(r"bangumi/play/(ss|ep)(\d+)", final or "")
+    return (m.group(1), m.group(2)) if m else None
+
+
 def extract_share_title(text):
     """
     从 B站 分享文案中提取标题,形如:
@@ -2125,6 +2153,104 @@ def bili_season_records(x):
     return out
 
 
+def fetch_pgc_season(season_id=None, ep_id=None, log=print):
+    """番剧(PGC)整季信息:一次请求拿到全部剧集目录与元数据(匿名可访问)。
+
+    同一个 season 接口既支持 season_id 也支持 ep_id,所以 ss / ep 两种链接共用。
+    注意 pgc/view/web/ep、pgc/season/episode/info 均已 404,不要用。
+    """
+    if season_id:
+        params = {"season_id": str(season_id)}
+    elif ep_id:
+        params = {"ep_id": str(ep_id)}
+    else:
+        raise ValueError("缺少 season_id / ep_id")
+    url = "https://api.bilibili.com/pgc/view/web/season?" + urllib.parse.urlencode(params)
+    req = urllib.request.Request(url, headers=make_headers())
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    if data.get("code") != 0:
+        raise ValueError("B站 番剧接口返回 code=%s: %s" % (data.get("code"), data.get("message")))
+    result = data.get("result") or {}
+    if not (result.get("episodes") or []):
+        raise ValueError("番剧接口未返回剧集目录(可能已下架、需登录或链接不是正片)")
+    return result
+
+
+def bangumi_episode_url(ep):
+    """番剧单集的稳定展示地址(优先接口给的 link/share_url)"""
+    return (ep.get("link") or ep.get("share_url")
+            or "https://www.bilibili.com/bangumi/play/ep%s" % (ep.get("ep_id") or ep.get("id") or ""))
+
+
+def bangumi_episode_item(ep, season):
+    """把一个番剧剧集转成站点视频条目。
+
+    番剧是版权内容:公开站点拿不到播放态,条目里写 pgc=True,
+    由详情页降级为「前往 B站 观看」,不做页内内嵌播放。
+    """
+    bvid = ep.get("bvid") or ""
+    ep_id = ep.get("ep_id") or ep.get("id")
+    if not bvid or not ep_id:
+        return None
+    cover = ep.get("cover") or ""
+    if cover.startswith("//"):
+        cover = "https:" + cover
+    cover = cover.replace("http://", "https://")
+    pub = ep.get("pub_time") or 0
+    try:
+        date = datetime.datetime.fromtimestamp(pub).strftime("%Y.%m.%d")
+    except Exception:
+        date = ""
+    episode_no = ep.get("title") or ""
+    long_title = clean_html(ep.get("long_title") or "")
+    title = clean_html(ep.get("show_title") or "")
+    if not title:
+        title = ("第%s集 %s" % (episode_no, long_title)).strip() if episode_no else long_title
+    author = ((season.get("up_info") or {}).get("uname") or "")
+    return {
+        "platform": "bilibili",
+        "kind": "video",
+        "key": "bilibili:%s" % bvid,
+        "title": title,
+        "bv": bvid,
+        "url": bangumi_episode_url(ep),
+        "cover": cover,
+        "views": "",
+        "date": date,
+        "ts": pub,
+        "author": author,
+        "desc": clean_html(season.get("evaluate") or "")[:160],
+        "pgc": True,
+    }
+
+
+def bangumi_season_block(season):
+    """整季目录块:复用站点现有 season 结构,额外带 url/pgc,供详情页外链式目录使用"""
+    eps = []
+    for ep in season.get("episodes") or []:
+        bvid = ep.get("bvid") or ""
+        if not bvid:
+            continue
+        item = bangumi_episode_item(ep, season)
+        eps.append({
+            "bvid": bvid,
+            "title": item["title"],
+            "duration": int((ep.get("duration") or 0) / 1000),  # 接口是毫秒,前端按秒
+            "section": "正片",
+            "url": item["url"],
+            "pgc": True,
+        })
+    if not eps:
+        return None
+    return {
+        "title": season.get("title") or "",
+        "id": season.get("season_id"),
+        "pgc": True,
+        "episodes": eps,
+    }
+
+
 def fetch_video_by_bvid(bvid, log=print):
     """调用 B站 视频详情 API 获取单条视频,返回搜索API同构的 dict,供 normalize 复用"""
     url = "https://api.bilibili.com/x/web-interface/view?" + urllib.parse.urlencode({"bvid": bvid})
@@ -2190,6 +2316,12 @@ def collect_by_url(url, title=None, slug=None, slogan=None, dry_run=False,
       - 公众号 / 小红书 → 文章适配层解析;被风控时可传 manual 手工补录
     """
     plat = channels.detect_platform(url)
+    # 番剧(PGC)链接:域名同样是 bilibili,但走整季接口(ss 整季 / ep 单集)
+    bangumi = extract_bangumi(url)
+    if bangumi:
+        return _collect_bangumi(
+            url, bangumi, title=title, slug=slug, slogan=slogan, dry_run=dry_run,
+            unit_id=unit_id, log=log, intake=intake, replace=replace, section=section)
     # 没有域名但能解析出 BV 号(用户直接贴 BV 号)也算 B站
     if plat == "bilibili" or (not plat and extract_bvid(url)):
         return _collect_bilibili_single(
@@ -2723,6 +2855,148 @@ def _collect_bilibili_single(url, title=None, slug=None, slogan=None, dry_run=Fa
     log("采集完成: %s" % result["data_file"])
     log("数据单元页: %s" % page_path)
     log("采集索引: %s (共 %d 个单元,本次%s)" % (display_path(INDEX_JS), len(index), "更新" if is_update else "新建"))
+    log("跳转地址: %s" % result["sample_url"])
+    return result
+
+
+def _collect_bangumi(url, spec, title=None, slug=None, slogan=None, dry_run=False,
+                     unit_id=None, log=print, intake=None, replace=False, section=None):
+    """按 B站 番剧(PGC)链接采集:
+
+      - ss 链接 → 整季一个 series 单元(每集一条记录)
+      - ep 链接 → 只采该集一个 single 单元,同时带上整季目录(外链式)
+
+    番剧是版权内容,站点不做内嵌播放,条目写 pgc=True 由详情页降级为外链。
+    """
+    kind, gid = spec
+    result = {
+        "ok": False, "keyword": "%s%s" % (kind, gid), "error": None,
+        "added": 0, "updated": 0, "kept": 0, "total": 0,
+        "fetched": 0, "author": "", "data_file": "", "page_file": "",
+        "sample_url": "", "topic_count": 0, "bvid": "", "unit_id": "", "type": "single",
+    }
+    log("识别为 B站 番剧链接: %s(%s)" % ("整季" if kind == "ss" else "单集", gid))
+    try:
+        season = fetch_pgc_season(
+            season_id=gid if kind == "ss" else None,
+            ep_id=gid if kind == "ep" else None, log=log)
+    except Exception as exc:
+        result["error"] = "获取番剧信息失败: %s" % exc
+        log(result["error"])
+        return result
+    result["fetched"] = 1
+
+    all_eps = list(season.get("episodes") or [])
+    season_block = bangumi_season_block(season)
+    log("番剧「%s」共 %d 集(接口一次返回整季目录)" % (season.get("title") or "", len(all_eps)))
+
+    if kind == "ep":
+        target = None
+        for ep in all_eps:
+            if str(ep.get("ep_id") or ep.get("id")) == str(gid):
+                target = ep
+                break
+        # 少数链接指向扩展分区里的条目(如主题曲),也允许采
+        if target is None:
+            for sec in season.get("section") or []:
+                for ep in sec.get("episodes") or []:
+                    if str(ep.get("ep_id") or ep.get("id")) == str(gid):
+                        target = ep
+                        break
+                if target:
+                    break
+        if target is None:
+            result["error"] = "该番剧里没有找到第 %s 集,可能已下架或属于其它分季" % gid
+            log(result["error"])
+            return result
+        item = bangumi_episode_item(target, season)
+        incoming = [item] if item else []
+        final_title = (title or "").strip() or (item or {}).get("title") or season.get("title") or ""
+    else:
+        incoming = [i for i in (bangumi_episode_item(e, season) for e in all_eps) if i and i.get("bv")]
+        final_title = (title or "").strip() or season.get("title") or ""
+
+    if not incoming:
+        result["error"] = "番剧数据不完整,没有可用剧集"
+        log(result["error"])
+        return result
+
+    up = season.get("up_info") or {}
+    author = up.get("uname") or ""
+    result["author"] = author
+    result["bvid"] = incoming[0]["bv"]
+    # 优先用 ss 播放页(接口给的 link 常是 media 详情页),统一 https
+    sid = season.get("season_id") or (gid if kind == "ss" else "")
+    season_link = ("https://www.bilibili.com/bangumi/play/ss%s" % sid) if sid else \
+        (season.get("link") or "").replace("http://", "https://")
+    unit_tags = [s.get("name") if isinstance(s, dict) else str(s)
+                 for s in (season.get("styles") or [])][:10]
+    log("标题: %s | 番剧方: %s | 本次采集 %d 集" % (final_title, author or "B站番剧", len(incoming)))
+
+    index = load_index()
+    existing_ids = {t.get("id") for t in index}
+    wanted = (unit_id or slug or "").strip()
+    if wanted:
+        uid = re.sub(r"[^a-zA-Z0-9_-]", "", wanted) or ("%s%s" % (kind, gid))
+    else:
+        # 番剧用 ss/ep + 数字做稳定 id,重采不会串单元
+        uid = "%s%s" % (kind, gid)
+    result["unit_id"] = uid
+    is_update = uid in existing_ids
+
+    existing_data = load_collection_data(uid)
+    videos, report = merge_for_mode(existing_data.get("videos") if existing_data else [],
+                                    incoming, replace)
+    result.update(report)
+    result["sample_url"] = videos[0]["url"] if videos else ""
+    unit_type = "series" if (len(videos) > 1 or (existing_data or {}).get("type") == "series") else "single"
+    result["type"] = unit_type
+    log("%s: 新增 %d / 更新 %d / 未变 %d / 合计 %d 集" % (
+        "覆盖采集" if replace else "去重合并",
+        report["added"], report["updated"], report["kept"], report["total"]))
+
+    if dry_run:
+        log("\n[dry-run] 未写文件")
+        for v in incoming:
+            log("%s | %s | %s" % (v["bv"], v["date"], v["title"]))
+        result["ok"] = True
+        return result
+
+    unchanged = (
+        existing_data
+        and report["added"] == 0
+        and report["updated"] == 0
+        and report["kept"] == len(videos)
+    )
+    if unchanged:
+        log("数据无更新,跳过写文件")
+        record_intake_only(uid, intake, report, title=final_title, log=log)
+        result["ok"] = True
+        result["data_file"] = "assets/data/collections/%s.js" % uid
+        result["page_file"] = "single.html?id=%s" % uid
+        result["topic_count"] = len(index)
+        return result
+
+    unit_type = "series" if (len(videos) > 1 or (existing_data or {}).get("type") == "series") else "single"
+    page_path = "%s.html?id=%s" % (unit_type, uid)
+    final_slogan = slogan or (
+        "B站番剧 · 全 %d 集 · 点击集号前往 B站 观看" % len(videos) if unit_type == "series"
+        else "B站番剧单集 · 版权内容需 B站 大会员")
+    data_path, index = _finalize_unit(
+        uid, unit_type, final_title, final_slogan,
+        {"platform": "bilibili", "name": author or "B站番剧", "url": season_link},
+        videos, unit_tags, url, existing_data, intake, report, index,
+        season=season_block, section=section)
+
+    result["ok"] = True
+    result["type"] = unit_type
+    result["data_file"] = display_path(data_path)
+    result["page_file"] = page_path
+    result["topic_count"] = len(index)
+    log("采集完成: %s" % result["data_file"])
+    log("数据单元页: %s" % page_path)
+    log("采集索引: %s (共 %d 个单元,本次%s)" % (
+        display_path(INDEX_JS), len(index), "更新" if is_update else "新建"))
     log("跳转地址: %s" % result["sample_url"])
     return result
 

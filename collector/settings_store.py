@@ -193,6 +193,15 @@ def merge_topic(topics, topic_id, patch):
     return merged
 
 
+def _sync_sections_registry():
+    """保存 yml 后立即按新配置重写 sections.js。
+
+    否则注册表仍是旧快照,保存后的 verify 必然报「sections.js 与 sections.yml/索引不一致」,
+    前端会显示「保存失败」,但 yml 其实已经写进去了(半写)。
+    """
+    generate.sync_sections_registry()
+
+
 def save_section(section_id, patch):
     """只保存一个板块：合并当前配置、校验、原子写 sections.yml。"""
     sections, topics = _load_current()
@@ -200,6 +209,7 @@ def save_section(section_id, patch):
     # 主题只引用板块 id；板块改名不影响，但仍用完整校验兜住配置一致性
     normalized_topics, warnings_t = normalize_topics(topics, merged_sections)
     generate.write_text_atomic(generate.SECTIONS_FILE, dump_sections(merged_sections), snapshot=True)
+    _sync_sections_registry()
     result = generate.verify_data(log=lambda *a: None)
     if not result["ok"]:
         raise ValueError("保存后校验失败: " + "；".join(result["problems"]))
@@ -220,6 +230,8 @@ def save_topic(topic_id, patch):
     normalized_sections, warnings_s = normalize_sections(sections)
     normalized_topics, warnings_t = normalize_topics(merged_topics, normalized_sections)
     generate.write_text_atomic(generate.TOPICS_FILE, dump_topics(normalized_topics), snapshot=True)
+    # 主题改动不影响板块字段,但顺手同步一次,可自愈历史遗留的注册表漂移
+    _sync_sections_registry()
     result = generate.verify_data(log=lambda *a: None)
     if not result["ok"]:
         raise ValueError("保存后校验失败: " + "；".join(result["problems"]))
@@ -285,6 +297,7 @@ def save_settings(payload):
     # 先写临时前的完整文本；任一文件写入失败不留下半截（write_text_atomic 负责）
     generate.write_text_atomic(generate.SECTIONS_FILE, dump_sections(sections), snapshot=True)
     generate.write_text_atomic(generate.TOPICS_FILE, dump_topics(topics), snapshot=True)
+    _sync_sections_registry()
     result = generate.verify_data(log=lambda *a: None)
     if not result["ok"]:
         raise ValueError("保存后校验失败: " + "；".join(result["problems"]))

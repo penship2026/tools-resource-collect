@@ -906,7 +906,8 @@ def verify_data(log=print):
         if actual is None:
             problems.append("板块注册表: assets/data/sections.js 缺失或无法解析")
         elif actual != expected:
-            problems.append("板块注册表: sections.js 与 sections.yml/索引不一致(请重新生成)")
+            problems.append("板块注册表: sections.js 与 sections.yml/索引不一致"
+                            "(执行 python3 collector/generate.py --rebuild 重新生成)")
     ids = [t.get("id") for t in items if t.get("id")]
     # 站点配置:仅当 site.js 存在时比对,避免测试用临时数据目录误判
     if os.path.exists(SITE_JS):
@@ -1152,6 +1153,16 @@ def read_sections_js():
         return json.loads(m.group(1))
     except ValueError:
         return None
+
+
+@locked_write
+def sync_sections_registry(items=None):
+    """按当前 sections.yml + 索引计数重写 sections.js。
+
+    设置页保存 sections.yml / topics.yml 后必须调用,否则注册表与配置脱节,
+    --verify 会报「sections.js 与 sections.yml/索引不一致」。
+    """
+    return write_sections_file(items if items is not None else load_index())
 
 
 @locked_write
@@ -2820,6 +2831,8 @@ def build_parser():
                         help="主题单元归属板块（sections.yml 中的 id）；按单元主题采集时由 topics.yml 提供")
     parser.add_argument("--migrate-sections", action="store_true",
                         help="给存量主题单元补 section 字段并重建索引（幂等）")
+    parser.add_argument("--rebuild", action="store_true",
+                        help="以采集单元文件为事实源重建索引与 sections.js（修复注册表不一致）")
     return parser
 
 
@@ -2929,8 +2942,9 @@ def _parse_yaml_list(path, root_key):
     return entries, lines
 
 
-def load_sections_yaml(path=SECTIONS_FILE):
+def load_sections_yaml(path=None):
     """读取并校验板块注册表；返回板块列表，失败抛 ValueError。"""
+    path = path or SECTIONS_FILE
     if not os.path.exists(path):
         raise ValueError("板块注册表不存在: %s" % path)
     entries, lines = _parse_yaml_list(path, "sections")
@@ -3001,7 +3015,7 @@ def section_ids(path=SECTIONS_FILE):
         return set()
 
 
-def load_topics_yaml(path, sections_path=SECTIONS_FILE):
+def load_topics_yaml(path, sections_path=None):
     """解析 topics.yml v2（兼容旧 keyword 写法）。
 
     支持：
@@ -3016,6 +3030,7 @@ def load_topics_yaml(path, sections_path=SECTIONS_FILE):
             enabled: true
     """
     entries, lines = _parse_yaml_list(path, "topics")
+    sections_path = sections_path or SECTIONS_FILE
     valid_sections = section_ids(sections_path) if os.path.exists(sections_path) else set()
     result, seen = [], set()
     for idx, (item, lineno) in enumerate(zip(entries, lines), 1):
@@ -3149,6 +3164,17 @@ def main():
 
     if args.normalize:
         r = normalize_dataset(dry_run=args.dry_run)
+        sys.exit(0 if r["ok"] else 1)
+    if args.rebuild:
+        if args.dry_run:
+            print("[dry-run] 将重建索引与 sections.js")
+            sys.exit(0)
+        items = rebuild_index()
+        r = verify_data()
+        print("已重建 %d 个单元的索引与板块注册表;自检%s" % (
+            len(items), "通过" if r["ok"] else "未通过"))
+        for problem in (r["problems"] or []):
+            print("  ✗ %s" % problem, file=sys.stderr)
         sys.exit(0 if r["ok"] else 1)
     if args.migrate_sections:
         r = migrate_sections(dry_run=args.dry_run)

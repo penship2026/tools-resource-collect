@@ -31,7 +31,7 @@
 
 - 切换入口在页脚「页面版式」三项,文案固定为 **简洁 / 门户 / 画册**;新增页面版式只需在 `assets/templates.js` 加一行、在 `assets/layouts/` 放一个 CSS,切换器自动出现。
 - 优先级:`?layout=<key>`(预览,不写存储) → `localStorage.jiye.layout` → `site.yml` 的 `site.default_layout` → 注册表默认 `standard`。
-- 板块视图统一用 `index.html?section=<板块 id>`;导航与板块计数来自 `sections.yml` 生成的 `assets/data/sections.js`。
+- 板块视图统一用 `index.html?section=<板块 id>`;导航与板块计数来自 `sections.yml` 生成的 `assets/data/sections.js`。设置页保存时先校验配置、再原子写 yml,随后立即重写 `sections.js` 并跑一次自检,不会再出现「yml 改了、js 还是旧的」导致保存报错。
 - 编辑推荐统一写根目录 `site.yml`,由 `generate.py` 生成 `assets/site.js`:设置页改默认页面版式,采集页可在「编辑信息」弹层设置置顶与画册大图;置顶只改展示顺序,不改 `assets/data/index.js`。
 - 画册首页的空章节只保留目录入口,不排正文;板块视图仍显示空态(D79)。
 
@@ -291,6 +291,7 @@ python3 collector/backup_data.py backup --out /mnt/nas/backup            # 备�
 
 ```bash
 python3 collector/generate.py --verify    # 索引/数据文件/count/key/日期/开关/page/platform 合法性
+python3 collector/generate.py --rebuild   # 以单元文件为事实源重建索引与 sections.js(修复注册表不一致)
 python3 collector/generate.py --normalize # 数据侧解耦:剥离 page、platform 统一为稳定 key(幂等,可加 --dry-run 预览)
 python3 scripts/docs_check.py             # 文档口径与引用有效性
 python3 -m unittest discover -s tests -v  # 解析器 fixtures + 数据层回归 + CLI 冒烟

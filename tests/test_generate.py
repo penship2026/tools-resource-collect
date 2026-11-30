@@ -433,7 +433,9 @@ class SectionsTopicsTest(unittest.TestCase):
         self.assertEqual((by_id["infant-care"]["age_min_months"], by_id["infant-care"]["age_max_months"]), (0, 36))
         self.assertEqual((by_id["preschool"]["age_min_months"], by_id["preschool"]["age_max_months"]), (36, 72))
         self.assertEqual((by_id["k12"]["age_min_months"], by_id["k12"]["age_max_months"]), (72, 216))
-        self.assertFalse(by_id["humanities"]["enabled"])
+        # 自定义板块启用/停用属于运营配置,不写死在测试里;只要求存在且为全龄
+        self.assertIn("humanities", by_id)
+        self.assertIsNone(by_id["humanities"]["age_min_months"])
 
     def test_sections_reject_gap(self):
         path = self._write("bad-sections.yml", """

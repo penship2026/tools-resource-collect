@@ -636,6 +636,76 @@ window.COLLECTION_INDEX = [
     "section_enabled": true
   },
   {
+    "id": "topic-df282732",
+    "type": "series",
+    "title": "SpringAI",
+    "slogan": "共收录 4 期,点击分集在当前页播放",
+    "source": {
+      "platform": "bilibili",
+      "name": "徐庶AI实战",
+      "url": "https://space.bilibili.com/3493131121068547/video"
+    },
+    "keyword": "SpringAI",
+    "tags": [
+      "程序员",
+      "AI",
+      "编程",
+      "Java后端开发",
+      "大模型开发",
+      "Spring AI",
+      "后端转AI",
+      "Java",
+      "Agent",
+      "AI开发"
+    ],
+    "count": 4,
+    "section": "ai",
+    "platforms": [
+      "bilibili"
+    ],
+    "updated": "2026-11-30",
+    "latest": "2026.11.24",
+    "created": "2026-11-26",
+    "enabled": true,
+    "cover": "https://i2.hdslb.com/bfs/archive/7f4ef0ca45c592134ca812cbbeb587835e60b5a9.jpg",
+    "section_title": "AI 学习与智能工具",
+    "section_enabled": true
+  },
+  {
+    "id": "topic-e5b5c763",
+    "type": "series",
+    "title": "英语启蒙必备",
+    "slogan": "共收录 1 期,点击分集在当前页播放",
+    "source": {
+      "platform": "bilibili",
+      "name": "爱学习的柒影",
+      "url": "https://space.bilibili.com/3546645132216606/video"
+    },
+    "keyword": "英语启蒙必备",
+    "tags": [
+      "英语",
+      "儿童",
+      "学前",
+      "英语学习",
+      "少儿英语",
+      "早教",
+      "学习视频",
+      "英语启蒙"
+    ],
+    "count": 1,
+    "section": "k12",
+    "platforms": [
+      "bilibili"
+    ],
+    "updated": "2026-11-30",
+    "latest": "2024.03.14",
+    "created": "2026-11-26",
+    "enabled": true,
+    "cover": "https://i0.hdslb.com/bfs/archive/ebcd3c7807fb70574d651216cc4063b7e109c305.jpg",
+    "section_title": "中小学教育",
+    "section_enabled": true
+  },
+  {
     "id": "bv1xqhyzqenp",
     "type": "series",
     "title": "书法",
@@ -952,40 +1022,6 @@ window.COLLECTION_INDEX = [
     "last_mode_label": "按单元主题采集"
   },
   {
-    "id": "topic-e5b5c763",
-    "type": "series",
-    "title": "英语启蒙必备",
-    "slogan": "共收录 1 期,点击分集在当前页播放",
-    "source": {
-      "platform": "bilibili",
-      "name": "爱学习的柒影",
-      "url": "https://space.bilibili.com/3546645132216606/video"
-    },
-    "keyword": "英语启蒙必备",
-    "tags": [
-      "英语",
-      "儿童",
-      "学习视频",
-      "学前",
-      "早教",
-      "英语学习",
-      "少儿英语",
-      "英语启蒙"
-    ],
-    "count": 1,
-    "section": "k12",
-    "platforms": [
-      "bilibili"
-    ],
-    "updated": "2026-11-28",
-    "latest": "2024.03.14",
-    "created": "2026-11-26",
-    "enabled": true,
-    "cover": "https://i0.hdslb.com/bfs/archive/ebcd3c7807fb70574d651216cc4063b7e109c305.jpg",
-    "section_title": "中小学教育",
-    "section_enabled": true
-  },
-  {
     "id": "topic-35bc9a90",
     "type": "series",
     "title": "DK图解数学",
@@ -1052,42 +1088,6 @@ window.COLLECTION_INDEX = [
     "last_at": "2026-11-27 10:49",
     "last_mode": "batch",
     "last_mode_label": "批量链接采集"
-  },
-  {
-    "id": "topic-df282732",
-    "type": "series",
-    "title": "SpringAI",
-    "slogan": "共收录 3 期,点击分集在当前页播放",
-    "source": {
-      "platform": "bilibili",
-      "name": "徐庶AI实战",
-      "url": "https://space.bilibili.com/3493131121068547/video"
-    },
-    "keyword": "SpringAI",
-    "tags": [
-      "程序员",
-      "AI",
-      "编程",
-      "Java后端开发",
-      "大模型开发",
-      "Spring AI",
-      "后端转AI",
-      "Java",
-      "Agent",
-      "AI开发"
-    ],
-    "count": 3,
-    "section": "ai",
-    "platforms": [
-      "bilibili"
-    ],
-    "updated": "2026-11-27",
-    "latest": "2026.11.24",
-    "created": "2026-11-26",
-    "enabled": true,
-    "cover": "https://i2.hdslb.com/bfs/archive/7f4ef0ca45c592134ca812cbbeb587835e60b5a9.jpg",
-    "section_title": "AI 学习与智能工具",
-    "section_enabled": true
   },
   {
     "id": "wx-nxpxhhghan9dvfzoat5avg",
@@ -1177,7 +1177,7 @@ window.COLLECTION_INDEX = [
     "last_mode": "keyword",
     "last_mode_label": "按单元主题采集",
     "created": "2026-11-26",
-    "enabled": false
+    "enabled": true
   },
   {
     "id": "bv1wg39zpetl",

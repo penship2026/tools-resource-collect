@@ -3,9 +3,45 @@
 window.SITE = {
   name: "集页",
   description: "一集一页,把值得收藏的内容收成清单",
-  updated: "2026-12-04",
+  updated: "2026-12-05",
 };
 window.COLLECTION_INDEX = [
+  {
+    "id": "topic-205064a1",
+    "type": "series",
+    "title": "最好的AI数字人项目",
+    "slogan": "共收录 1 期,点击分集在当前页播放",
+    "source": {
+      "platform": "bilibili",
+      "name": "小全栈",
+      "url": "https://space.bilibili.com/3546724574431272/video"
+    },
+    "keyword": "AI数字人",
+    "tags": [
+      "人工智能",
+      "编程",
+      "AI数字人",
+      "ai大模型",
+      "大模型学习",
+      "AIAgent",
+      "RAG",
+      "大模型",
+      "Agent",
+      "LLM"
+    ],
+    "count": 1,
+    "section": "ai",
+    "platforms": [
+      "bilibili"
+    ],
+    "updated": "2026-12-05",
+    "latest": "2025.11.10",
+    "created": "2026-11-26",
+    "enabled": true,
+    "cover": "https://i1.hdslb.com/bfs/archive/af3019f2d3d7066581996e4440caf9c9c20a7282.jpg",
+    "section_title": "AI 学习与智能工具",
+    "section_enabled": true
+  },
   {
     "id": "topic-df282732",
     "type": "series",
@@ -34,7 +70,7 @@ window.COLLECTION_INDEX = [
     "platforms": [
       "bilibili"
     ],
-    "updated": "2026-12-04",
+    "updated": "2026-12-05",
     "latest": "2026.11.24",
     "created": "2026-11-26",
     "enabled": true,
@@ -54,13 +90,13 @@ window.COLLECTION_INDEX = [
     },
     "keyword": "英语启蒙必备",
     "tags": [
-      "儿童",
       "英语",
-      "学习视频",
-      "少儿英语",
+      "儿童",
       "英语学习",
-      "早教",
+      "少儿英语",
+      "学习视频",
       "学前",
+      "早教",
       "英语启蒙"
     ],
     "count": 1,
@@ -68,7 +104,7 @@ window.COLLECTION_INDEX = [
     "platforms": [
       "bilibili"
     ],
-    "updated": "2026-12-04",
+    "updated": "2026-12-05",
     "latest": "2024.03.14",
     "created": "2026-11-26",
     "enabled": true,
@@ -1240,39 +1276,6 @@ window.COLLECTION_INDEX = [
     ],
     "section": "k12",
     "section_title": "中小学教育",
-    "section_enabled": true
-  },
-  {
-    "id": "topic-205064a1",
-    "title": "最好的AI数字人项目",
-    "slogan": "共收录 1 期,点击分集在当前页播放",
-    "source": {
-      "platform": "bilibili",
-      "name": "小全栈",
-      "url": "https://space.bilibili.com/3546724574431272/video"
-    },
-    "count": 1,
-    "type": "series",
-    "enabled": true,
-    "created": "2026-11-26",
-    "updated": "2026-11-26",
-    "keyword": "",
-    "cover": "https://i1.hdslb.com/bfs/archive/af3019f2d3d7066581996e4440caf9c9c20a7282.jpg",
-    "latest": "2025.11.10",
-    "tags": [
-      "人工智能",
-      "编程",
-      "AI数字人",
-      "ai大模型",
-      "大模型学习",
-      "AIAgent",
-      "RAG",
-      "大模型",
-      "Agent",
-      "LLM"
-    ],
-    "section": "ai",
-    "section_title": "AI 学习与智能工具",
     "section_enabled": true
   },
   {

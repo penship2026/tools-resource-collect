@@ -3,7 +3,7 @@
 window.SITE = {
   name: "集页",
   description: "一集一页,把值得收藏的内容收成清单",
-  updated: "2026-12-03",
+  updated: "2026-12-04",
 };
 window.COLLECTION_INDEX = [
   {
@@ -34,7 +34,7 @@ window.COLLECTION_INDEX = [
     "platforms": [
       "bilibili"
     ],
-    "updated": "2026-12-03",
+    "updated": "2026-12-04",
     "latest": "2026.11.24",
     "created": "2026-11-26",
     "enabled": true,
@@ -56,11 +56,11 @@ window.COLLECTION_INDEX = [
     "tags": [
       "儿童",
       "英语",
-      "早教",
-      "少儿英语",
-      "学前",
       "学习视频",
+      "少儿英语",
       "英语学习",
+      "早教",
+      "学前",
       "英语启蒙"
     ],
     "count": 1,
@@ -68,7 +68,7 @@ window.COLLECTION_INDEX = [
     "platforms": [
       "bilibili"
     ],
-    "updated": "2026-12-03",
+    "updated": "2026-12-04",
     "latest": "2024.03.14",
     "created": "2026-11-26",
     "enabled": true,

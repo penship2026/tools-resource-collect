@@ -3,7 +3,7 @@ window.COLLECTION_DATA["topic-df282732"] = {
   "id": "topic-df282732",
   "type": "series",
   "title": "SpringAI",
-  "slogan": "共收录 4 期,点击分集在当前页播放",
+  "slogan": "共收录 5 期,点击分集在当前页播放",
   "source": {
     "platform": "bilibili",
     "name": "徐庶AI实战",
@@ -22,7 +22,7 @@ window.COLLECTION_DATA["topic-df282732"] = {
     "Agent",
     "AI开发"
   ],
-  "count": 4,
+  "count": 5,
   "videos": [
     {
       "platform": "bilibili",
@@ -32,7 +32,7 @@ window.COLLECTION_DATA["topic-df282732"] = {
       "bv": "BV1qByfz4Ens",
       "url": "https://www.bilibili.com/video/BV1qByfz4Ens/",
       "cover": "https://i2.hdslb.com/bfs/archive/7f4ef0ca45c592134ca812cbbeb587835e60b5a9.jpg",
-      "views": "3783",
+      "views": "3803",
       "date": "2026.11.24",
       "ts": 1795511252,
       "author": "徐庶AI实战",
@@ -55,12 +55,26 @@ window.COLLECTION_DATA["topic-df282732"] = {
     {
       "platform": "bilibili",
       "kind": "video",
+      "key": "bilibili:BV1KaWy6YEWK",
+      "title": "2026最新后端AI开发系统教程，AgentScope-Java2.0｜Harness架构构建企业级Agent｜吃透原理+工程落地落，转AI应用工程师，少走弯路",
+      "bv": "BV1KaWy6YEWK",
+      "url": "https://www.bilibili.com/video/BV1KaWy6YEWK/",
+      "cover": "https://i0.hdslb.com/bfs/archive/7d269ac05d18431bb381bf4a570c8a2219d81ce3.jpg",
+      "views": "11566",
+      "date": "2026.11.11",
+      "ts": 1794390829,
+      "author": "徐庶AI实战",
+      "desc": "后端 AI 开发系统教程】AgentScope-Java2.0｜Harness 架构构建企业级 Agent｜吃透原理 + 工程落地，做出简历硬核项目，整套课程包含三大模块：\n ✅原理篇：大模型幻觉底层原理、Loop 架构缺陷、Graph工作流演进，建立AI Agent 工程认知\n ✅Harness 核心实战篇：Agen"
+    },
+    {
+      "platform": "bilibili",
+      "kind": "video",
       "key": "bilibili:BV12Cnu64EnF",
       "title": "Java后端学Agent！SpringAI2.0全套实战，从多模型接入到MCP开发，一套搞定企业AI应用落地！",
       "bv": "BV12Cnu64EnF",
       "url": "https://www.bilibili.com/video/BV12Cnu64EnF/",
       "cover": "https://i0.hdslb.com/bfs/archive/06adefd63854485a45a64b0d6af144270e0cee7c.jpg",
-      "views": "2958",
+      "views": "2964",
       "date": "2026.10.18",
       "ts": 1792309405,
       "author": "徐庶AI实战",
@@ -85,7 +99,7 @@ window.COLLECTION_DATA["topic-df282732"] = {
   "platforms": [
     "bilibili"
   ],
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "latest": "2026.11.24",
   "created": "2026-11-26",
   "enabled": true

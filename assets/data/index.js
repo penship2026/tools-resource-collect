@@ -3,14 +3,14 @@
 window.SITE = {
   name: "集页",
   description: "一集一页,把值得收藏的内容收成清单",
-  updated: "2026-12-06",
+  updated: "2026-12-07",
 };
 window.COLLECTION_INDEX = [
   {
     "id": "topic-df282732",
     "type": "series",
     "title": "SpringAI",
-    "slogan": "共收录 4 期,点击分集在当前页播放",
+    "slogan": "共收录 5 期,点击分集在当前页播放",
     "source": {
       "platform": "bilibili",
       "name": "徐庶AI实战",
@@ -29,12 +29,12 @@ window.COLLECTION_INDEX = [
       "Agent",
       "AI开发"
     ],
-    "count": 4,
+    "count": 5,
     "section": "ai",
     "platforms": [
       "bilibili"
     ],
-    "updated": "2026-12-06",
+    "updated": "2026-12-07",
     "latest": "2026.11.24",
     "created": "2026-11-26",
     "enabled": true,
@@ -54,13 +54,13 @@ window.COLLECTION_INDEX = [
     },
     "keyword": "英语启蒙必备",
     "tags": [
-      "英语",
       "儿童",
-      "学习视频",
-      "英语学习",
-      "少儿英语",
-      "早教",
+      "英语",
       "学前",
+      "少儿英语",
+      "英语学习",
+      "学习视频",
+      "早教",
       "英语启蒙"
     ],
     "count": 1,
@@ -68,7 +68,7 @@ window.COLLECTION_INDEX = [
     "platforms": [
       "bilibili"
     ],
-    "updated": "2026-12-06",
+    "updated": "2026-12-07",
     "latest": "2024.03.14",
     "created": "2026-11-26",
     "enabled": true,

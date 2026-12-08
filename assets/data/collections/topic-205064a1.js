@@ -32,7 +32,7 @@ window.COLLECTION_DATA["topic-205064a1"] = {
       "bv": "BV15tCcBPEg7",
       "url": "https://www.bilibili.com/video/BV15tCcBPEg7/",
       "cover": "https://i1.hdslb.com/bfs/archive/af3019f2d3d7066581996e4440caf9c9c20a7282.jpg",
-      "views": "25609",
+      "views": "25750",
       "date": "2025.11.10",
       "ts": 1762782274,
       "author": "小全栈",
@@ -43,7 +43,7 @@ window.COLLECTION_DATA["topic-205064a1"] = {
   "platforms": [
     "bilibili"
   ],
-  "updated": "2026-12-05",
+  "updated": "2026-12-08",
   "latest": "2025.11.10",
   "created": "2026-11-26",
   "enabled": true

@@ -32,7 +32,7 @@ window.COLLECTION_DATA["topic-df282732"] = {
       "bv": "BV1qByfz4Ens",
       "url": "https://www.bilibili.com/video/BV1qByfz4Ens/",
       "cover": "https://i2.hdslb.com/bfs/archive/7f4ef0ca45c592134ca812cbbeb587835e60b5a9.jpg",
-      "views": "3803",
+      "views": "3834",
       "date": "2026.11.24",
       "ts": 1795511252,
       "author": "徐庶AI实战",
@@ -60,7 +60,7 @@ window.COLLECTION_DATA["topic-df282732"] = {
       "bv": "BV1KaWy6YEWK",
       "url": "https://www.bilibili.com/video/BV1KaWy6YEWK/",
       "cover": "https://i0.hdslb.com/bfs/archive/7d269ac05d18431bb381bf4a570c8a2219d81ce3.jpg",
-      "views": "11566",
+      "views": "11842",
       "date": "2026.11.11",
       "ts": 1794390829,
       "author": "徐庶AI实战",
@@ -74,7 +74,7 @@ window.COLLECTION_DATA["topic-df282732"] = {
       "bv": "BV12Cnu64EnF",
       "url": "https://www.bilibili.com/video/BV12Cnu64EnF/",
       "cover": "https://i0.hdslb.com/bfs/archive/06adefd63854485a45a64b0d6af144270e0cee7c.jpg",
-      "views": "2964",
+      "views": "2966",
       "date": "2026.10.18",
       "ts": 1792309405,
       "author": "徐庶AI实战",
@@ -99,7 +99,7 @@ window.COLLECTION_DATA["topic-df282732"] = {
   "platforms": [
     "bilibili"
   ],
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "latest": "2026.11.24",
   "created": "2026-11-26",
   "enabled": true

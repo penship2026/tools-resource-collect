@@ -3,7 +3,7 @@ window.COLLECTION_DATA["topic-df282732"] = {
   "id": "topic-df282732",
   "type": "series",
   "title": "SpringAI",
-  "slogan": "共收录 5 期,点击分集在当前页播放",
+  "slogan": "共收录 6 期,点击分集在当前页播放",
   "source": {
     "platform": "bilibili",
     "name": "徐庶AI实战",
@@ -12,18 +12,32 @@ window.COLLECTION_DATA["topic-df282732"] = {
   "keyword": "SpringAI",
   "tags": [
     "程序员",
-    "AI",
-    "编程",
-    "Java后端开发",
+    "人工智能",
+    "计算机",
     "大模型开发",
-    "Spring AI",
-    "后端转AI",
+    "Langchain4j",
+    "SpringAI",
     "Java",
     "Agent",
-    "AI开发"
+    "AI开发",
+    "大模型应用"
   ],
-  "count": 5,
+  "count": 6,
   "videos": [
+    {
+      "platform": "bilibili",
+      "kind": "video",
+      "key": "bilibili:BV1ncCizhEEw",
+      "title": "Java结合AI大模型技术完整学习视频，SpringAI2.1+Langchain4j+Spring Ai Alibaba Graph，搞定大厂Java+AI岗",
+      "bv": "BV1ncCizhEEw",
+      "url": "https://www.bilibili.com/video/BV1ncCizhEEw/",
+      "cover": "https://i2.hdslb.com/bfs/archive/8f2bdc05153ec98c215920e0fd419391b26c2809.jpg",
+      "views": "1866",
+      "date": "2026.12.09",
+      "ts": 1796809317,
+      "author": "徐庶AI实战",
+      "desc": "面向Java后端，讲解SpringAI2.1、Langchain4j、Spring AI Alibaba Graph，从入门到项目实战，用来做简历项目、面试加分，拿下Java+AI相关高薪岗位。"
+    },
     {
       "platform": "bilibili",
       "kind": "video",
@@ -32,7 +46,7 @@ window.COLLECTION_DATA["topic-df282732"] = {
       "bv": "BV1qByfz4Ens",
       "url": "https://www.bilibili.com/video/BV1qByfz4Ens/",
       "cover": "https://i2.hdslb.com/bfs/archive/7f4ef0ca45c592134ca812cbbeb587835e60b5a9.jpg",
-      "views": "3854",
+      "views": "3870",
       "date": "2026.11.24",
       "ts": 1795511252,
       "author": "徐庶AI实战",
@@ -74,7 +88,7 @@ window.COLLECTION_DATA["topic-df282732"] = {
       "bv": "BV12Cnu64EnF",
       "url": "https://www.bilibili.com/video/BV12Cnu64EnF/",
       "cover": "https://i0.hdslb.com/bfs/archive/06adefd63854485a45a64b0d6af144270e0cee7c.jpg",
-      "views": "2969",
+      "views": "2970",
       "date": "2026.10.18",
       "ts": 1792309405,
       "author": "徐庶AI实战",
@@ -88,7 +102,7 @@ window.COLLECTION_DATA["topic-df282732"] = {
       "bv": "BV1CUuq6qE5w",
       "url": "https://www.bilibili.com/video/BV1CUuq6qE5w/",
       "cover": "https://i0.hdslb.com/bfs/archive/1b8d1c02c29aa4b93b2edd12d206db09d7344acb.jpg",
-      "views": "11699",
+      "views": "11713",
       "date": "2026.08.11",
       "ts": 1786430678,
       "author": "徐庶AI实战",
@@ -99,8 +113,8 @@ window.COLLECTION_DATA["topic-df282732"] = {
   "platforms": [
     "bilibili"
   ],
-  "updated": "2026-12-09",
-  "latest": "2026.11.24",
+  "updated": "2026-12-10",
+  "latest": "2026.12.09",
   "created": "2026-11-26",
   "enabled": true
 };

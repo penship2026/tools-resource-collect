@@ -3,14 +3,14 @@
 window.SITE = {
   name: "集页",
   description: "一集一页,把值得收藏的内容收成清单",
-  updated: "2026-12-09",
+  updated: "2026-12-10",
 };
 window.COLLECTION_INDEX = [
   {
     "id": "topic-df282732",
     "type": "series",
     "title": "SpringAI",
-    "slogan": "共收录 5 期,点击分集在当前页播放",
+    "slogan": "共收录 6 期,点击分集在当前页播放",
     "source": {
       "platform": "bilibili",
       "name": "徐庶AI实战",
@@ -19,26 +19,26 @@ window.COLLECTION_INDEX = [
     "keyword": "SpringAI",
     "tags": [
       "程序员",
-      "AI",
-      "编程",
-      "Java后端开发",
+      "人工智能",
+      "计算机",
       "大模型开发",
-      "Spring AI",
-      "后端转AI",
+      "Langchain4j",
+      "SpringAI",
       "Java",
       "Agent",
-      "AI开发"
+      "AI开发",
+      "大模型应用"
     ],
-    "count": 5,
+    "count": 6,
     "section": "ai",
     "platforms": [
       "bilibili"
     ],
-    "updated": "2026-12-09",
-    "latest": "2026.11.24",
+    "updated": "2026-12-10",
+    "latest": "2026.12.09",
     "created": "2026-11-26",
     "enabled": true,
-    "cover": "https://i2.hdslb.com/bfs/archive/7f4ef0ca45c592134ca812cbbeb587835e60b5a9.jpg",
+    "cover": "https://i2.hdslb.com/bfs/archive/8f2bdc05153ec98c215920e0fd419391b26c2809.jpg",
     "section_title": "AI 学习与智能工具",
     "section_enabled": true
   },
@@ -56,11 +56,11 @@ window.COLLECTION_INDEX = [
     "tags": [
       "儿童",
       "英语",
+      "学前",
+      "英语学习",
+      "早教",
       "学习视频",
       "少儿英语",
-      "英语学习",
-      "学前",
-      "早教",
       "英语启蒙"
     ],
     "count": 1,
@@ -68,7 +68,7 @@ window.COLLECTION_INDEX = [
     "platforms": [
       "bilibili"
     ],
-    "updated": "2026-12-09",
+    "updated": "2026-12-10",
     "latest": "2024.03.14",
     "created": "2026-11-26",
     "enabled": true,
